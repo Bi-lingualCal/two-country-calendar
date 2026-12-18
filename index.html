@@ -426,7 +426,7 @@ html:not(.ready) .wrap { visibility: hidden; }
    ====================================================================== */
 const DAYS = (window.__DAYS || []);
 const BY = Object.fromEntries(DAYS.map(d => [d.date, d]));
-const ART_URL = "";
+const ART_URL = "https://bi-lingualcal.github.io/two-country-calendar/";
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
