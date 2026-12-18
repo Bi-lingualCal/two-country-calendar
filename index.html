@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Two-Country Calendar</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Baloo2-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Baloo2-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Baloo2-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Baloo2-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/Nunito-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/Nunito-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+/* A cozy wall that changes with the season, and a board of doors: one per day of the month.
+   Same family as the Family Advent Calendar: doors that swing open, a card per day,
+   English on top and the second language beside it. One warm look by choice. */
+:root {
+  --wall: #6b2a12; --wall-deep: #2f1206;
+  --board: #3f5a2a; --board-deep: #273a19;
+  --a: #e0662b; --b: #b8322a; --c: #e9b33c; --d: #6f8f3a;
+  --gold: #f3c552; --cream: #fff6e5; --snow: #fbfdff; --ink: #2a1a14; --muted: #5a5050;
+  --display: "Fredoka", "Baloo 2", system-ui, sans-serif;
+  --round: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+:root[data-season="winter"] { --wall: #173462; --wall-deep: #0a1530; --board: #1d5c3f; --board-deep: #123d2a; --a: #d63a43; --b: #1f7a4f; --c: #e9b33c; --d: #3d7fc4; }
+:root[data-season="spring"] { --wall: #2f6b54; --wall-deep: #163a2c; --board: #f0c9d6; --board-deep: #c98aa0; --a: #e86f9a; --b: #5aa65a; --c: #f2c94c; --d: #6aa7e0; }
+:root[data-season="summer"] { --wall: #1f6f9a; --wall-deep: #0d3b57; --board: #f2d28a; --board-deep: #c79a3e; --a: #e8553d; --b: #2a9d8f; --c: #f4a261; --d: #3d7fc4; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  background:
+    radial-gradient(circle, rgba(243,197,82,.12) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%) fixed,
+    var(--wall);
+  color: var(--snow); font-family: var(--body); font-size: 16px; overflow-x: hidden;
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#burst { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+/* Bunting of little flags across the top: US flag, second flag, season colors */
+.bunting { position: relative; z-index: 2; height: 54px; overflow: hidden; display: flex; justify-content: center; }
+.pen { position: relative; flex: 0 0 46px; height: 54px; }
+.pen::before { content: ""; position: absolute; left: -2px; right: -2px; top: -30px; height: 40px; border-bottom: 3px solid rgba(255,255,255,.55); border-radius: 0 0 50% 50%; }
+.pen i { position: absolute; left: 50%; top: 10px; width: 26px; height: 30px; margin-left: -13px; clip-path: polygon(0 0, 100% 0, 50% 100%); background: var(--a); animation: sway 3s ease-in-out infinite; transform-origin: top center; }
+.pen:nth-child(4n+2) i { background: var(--c); animation-delay: .5s; }
+.pen:nth-child(4n+3) i { background: var(--b); animation-delay: 1s; }
+.pen:nth-child(4n+4) i { background: var(--d); animation-delay: 1.5s; }
+@keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+.wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 16px; }
+header { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.tools { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gear { font: 700 15px var(--body); color: var(--snow); background: rgba(0,0,0,.25); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.lang { display: inline-flex; background: rgba(0,0,0,.25); border-radius: 999px; padding: 4px; gap: 4px; }
+.lang button { font: 700 15px var(--body); color: var(--snow); background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1 { font-family: var(--display); font-weight: 600; margin: 0; font-size: clamp(2rem, 7.5vw, 3.8rem); line-height: 1.05; text-wrap: balance; color: var(--gold); text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 24px rgba(243,197,82,.35); }
+.edition { font: 800 1rem var(--round); color: var(--ink); background: var(--gold); border-radius: 999px; padding: 2px 14px; margin: 0; }
+.sub { margin: 0; font-size: 1.05rem; color: #f3e3d6; max-width: 36em; }
+.status { font-family: var(--round); font-weight: 600; font-size: 1.12rem; background: var(--cream); color: var(--ink); border-radius: 999px; padding: 6px 18px; box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(0,0,0,.3); }
+.remind-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.remind { font: 700 15px var(--body); color: var(--ink); background: var(--cream); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 0 0 3px var(--gold); }
+.remind-panel { background: rgba(0,0,0,.28); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 420px; text-align: center; }
+.remind-panel p { margin: 0; font-size: .95rem; }
+.remind-panel a { font: 700 14px var(--body); color: var(--ink); background: var(--snow); border-radius: 999px; padding: 9px 14px; text-decoration: none; }
+.preview-note { margin: 0; color: var(--gold); font-weight: 700; }
+
+/* Month bar */
+.monthbar { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.monthbar h2 { margin: 0; min-width: 9em; text-align: center; font: 800 clamp(1.3rem, 5vw, 1.8rem) var(--round); color: var(--snow); text-transform: capitalize; }
+.monthbar .season { display: block; font: 700 .85rem var(--body); color: var(--gold); text-transform: none; }
+.arrow { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--ink); font: 800 1.3rem var(--round); cursor: pointer; box-shadow: 0 0 0 3px var(--gold); }
+.arrow:disabled { opacity: .3; cursor: default; }
+
+/* The board */
+.board { position: relative; border-radius: 24px; padding: clamp(14px, 3vw, 26px) clamp(8px, 2.5vw, 22px);
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.07), transparent 60%), repeating-linear-gradient(135deg, rgba(0,0,0,.06) 0 3px, transparent 3px 9px), var(--board);
+  box-shadow: inset 0 0 0 5px var(--gold), inset 0 0 0 9px var(--board-deep), 0 22px 50px rgba(0,0,0,.45); }
+.corner { position: absolute; font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1; pointer-events: none; }
+.corner.tl { left: -10px; top: -14px; transform: rotate(-20deg); }
+.corner.tr { right: -10px; top: -14px; transform: rotate(20deg); }
+.dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, 1.8vw, 16px); }
+.dow { margin-bottom: 8px; }
+.dow span { text-align: center; font: 800 clamp(.7rem, 2.6vw, .95rem) var(--round); color: var(--cream); text-transform: uppercase; opacity: .9; }
+:root[data-season="spring"] .dow span, :root[data-season="summer"] .dow span { color: var(--ink); }
+.slot { position: relative; aspect-ratio: 1; border-radius: 12px; background: radial-gradient(circle, #fffaf0 0%, #f3d9a8 100%); perspective: 700px; display: grid; place-items: center; font-size: clamp(1.3rem, 5.5vw, 2.6rem); box-shadow: inset 0 3px 10px rgba(0,0,0,.3); }
+.slot.blank { background: transparent; box-shadow: none; }
+.slot.soon { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.slot.soon span { font: 800 clamp(.85rem, 3.2vw, 1.3rem) var(--round); color: rgba(255,255,255,.75); }
+:root[data-season="spring"] .slot.soon span, :root[data-season="summer"] .slot.soon span { color: rgba(0,0,0,.45); }
+.slot .peek { opacity: 0; transition: opacity .3s .3s; cursor: pointer; width: 100%; height: 100%; display: grid; place-items: center; border: 0; background: none; padding: 0; font: inherit; }
+.slot.opened .peek { opacity: 1; }
+.slot .peek .chk { position: absolute; right: 4%; bottom: 3%; font-size: .45em; }
+.door { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; border-radius: 12px; transform-origin: left center; transition: transform .9s cubic-bezier(.3,1.4,.5,1), filter .3s; display: grid; place-items: center; box-shadow: 0 3px 0 rgba(0,0,0,.3), 0 6px 12px rgba(0,0,0,.25); touch-action: manipulation; }
+.door.w0 { background: radial-gradient(circle, rgba(255,255,255,.75) 0 2px, transparent 3px) 0 0 / 12px 12px, var(--a); }
+.door.w1 { background: repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 4px, transparent 4px 11px), var(--b); }
+.door.w2 { background: radial-gradient(circle, rgba(0,0,0,.18) 0 2px, transparent 3px) 0 0 / 11px 11px, var(--c); }
+.door.w3 { background: linear-gradient(90deg, rgba(255,255,255,.22) 50%, transparent 50%) 0 0 / 14px 14px, linear-gradient(0deg, rgba(0,0,0,.12) 50%, transparent 50%) 0 0 / 14px 14px, var(--d); }
+.door .num { position: relative; z-index: 1; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); font: 800 clamp(.85rem, 3.4vw, 1.5rem) / 1 var(--round); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.door .lock { position: absolute; right: 5%; bottom: 4%; font-size: clamp(.6rem, 2.2vw, .95rem); }
+.door.locked { filter: saturate(.5) brightness(.75); }
+.door.today { animation: glow 1.4s ease-in-out infinite; z-index: 2; }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(243,197,82,0), 0 3px 0 rgba(0,0,0,.3); transform: scale(1); } 50% { box-shadow: 0 0 0 5px rgba(243,197,82,.95), 0 0 26px 6px rgba(243,197,82,.7); transform: scale(1.06); } }
+.slot.unwrapping .door { animation: jiggle .35s; }
+@keyframes jiggle { 25% { transform: rotate(-4deg) scale(1.05); } 75% { transform: rotate(4deg) scale(1.05); } }
+.slot.opened .door { transform: rotateY(-108deg); animation: none; pointer-events: none; }
+.door.shake { animation: shake .45s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px) rotate(-3deg)} 40%{transform:translateX(6px) rotate(3deg)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+
+footer { text-align: center; color: #f3e3d6; font-size: .95rem; display: flex; flex-direction: column; gap: 6px; }
+.madein { font-size: .72rem; opacity: .6; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); opacity: 0; transition: .3s; pointer-events: none; background: var(--cream); color: var(--ink); font-weight: 700; padding: 12px 20px; border-radius: 14px; z-index: 30; text-align: center; max-width: calc(100% - 32px); box-shadow: 0 0 0 3px var(--gold), 0 10px 30px rgba(0,0,0,.4); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* The opened card */
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(20,8,4,.72); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
+.card { color: var(--ink); border-radius: 24px; width: min(580px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; border: 9px solid transparent;
+  background: linear-gradient(var(--cream), var(--cream)) padding-box, repeating-linear-gradient(45deg, var(--a) 0 12px, #fff 12px 24px) border-box;
+  padding: 14px clamp(14px, 3.5vw, 26px) 22px; display: flex; flex-direction: column; gap: 12px; animation: pop .55s cubic-bezier(.3,1.5,.5,1); box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+@keyframes pop { from { transform: scale(.5) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+#stage { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 16px; background: var(--wall-deep); }
+.card .top { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.card .day { font: 700 .85rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--b); }
+:root[data-season="winter"] .card .day { color: #b5262f; }
+.card h2 { font-family: var(--round); font-weight: 800; font-size: 1.8rem; line-height: 1.1; margin: 0; text-wrap: balance; color: #3a2a1a; }
+.fact { border-radius: 14px; padding: 10px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact.us { background: #e7eef9; }
+.fact.fr { background: #e6ecfb; } .fact.es { background: #fdf0d2; } .fact.de { background: #fdf3cf; } .fact.it { background: #e3f3e7; }
+.fact .where { font: 800 .95rem var(--round); color: #2b5d9a; }
+.fact.fr .where { color: #1f3f8f; } .fact.es .where { color: #9a5a00; } .fact.de .where { color: #8a1c1c; } .fact.it .where { color: #1e6b3a; }
+.fact p { margin: 0; font-size: 1.4rem; line-height: 1.4; font-weight: 700; }
+.fact p.tr { font-size: .95rem; font-weight: 400; font-style: italic; color: var(--muted); }
+.card.older .fact p { font-size: 1.12rem; line-height: 1.45; }
+.card.older .fact p.tr { font-size: .9rem; }
+.flag { display: inline-block; width: 22px; height: 14px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); position: relative; overflow: hidden; }
+.flag.us { background: repeating-linear-gradient(180deg, #b22234 0 2px, #fff 2px 4px); }
+.flag.us::before { content: ""; position: absolute; left: 0; top: 0; width: 45%; height: 57%; background: #3c3b6e; }
+.flag.fr { background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%); }
+.flag.es { background: linear-gradient(180deg, #c60b1e 25%, #ffc400 25% 75%, #c60b1e 75%); }
+.flag.de { background: linear-gradient(180deg, #000 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%); }
+.flag.it { background: linear-gradient(90deg, #009246 33.3%, #fff 33.3% 66.6%, #ce2b37 66.6%); }
+.words { display: flex; flex-direction: column; gap: 2px; align-items: center; background: #f6ead2; border-radius: 14px; padding: 8px 12px; }
+.words .wh { font: 800 .95rem var(--round); color: #7a4a1d; }
+.word { font-size: 1.2rem; text-align: center; }
+.word b { color: #3a2a1a; }
+.btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btns button { font: 800 1.1rem var(--round); border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+.card .read { color: var(--ink); background: var(--gold); }
+/* Opening animation: a flash of light behind the door, the card flies out of it, then everything pops in */
+.slot::after { content: ""; position: absolute; inset: -35%; border-radius: 50%; pointer-events: none; z-index: 3; opacity: 0;
+  background: radial-gradient(circle, rgba(255,246,190,.95) 0 20%, rgba(255,205,90,.55) 40%, rgba(255,205,90,0) 68%); }
+.slot.glowing::after { animation: flash 1s ease-out; }
+@keyframes flash { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+.slot.unwrapping .door { animation: jiggle2 .7s; }
+@keyframes jiggle2 { 15% { transform: rotate(-5deg) scale(1.06); } 35% { transform: rotate(5deg) scale(1.1); } 55% { transform: rotate(-7deg) scale(1.14); } 75% { transform: rotate(7deg) scale(1.16); } 100% { transform: scale(1.1); } }
+.card.from-door { animation: fly .75s cubic-bezier(.22,1.25,.5,1); }
+@keyframes fly { from { transform: translate(var(--fx, 0), var(--fy, 0)) scale(.06) rotate(-14deg); opacity: .3; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+.card.reveal .top, .card.reveal .fact, .card.reveal .words, .card.reveal .btns { animation: rise .55s cubic-bezier(.3,1.45,.5,1) both; }
+.card.reveal .top { animation-delay: .55s; }
+.card.reveal .fact.us { animation-delay: .95s; }
+.card.reveal #factTwo { animation-delay: 1.15s; }
+.card.reveal .words { animation-delay: 1.35s; }
+.card.reveal .btns { animation-delay: 1.5s; }
+@keyframes rise { from { transform: translateY(24px) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* The language mascot who greets the child and says the date in both languages */
+.greet { display: flex; align-items: center; gap: 10px; }
+.mascot { flex: 0 0 auto; width: clamp(84px, 23vw, 112px); display: flex; flex-direction: column; align-items: center; }
+.mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mascot .mname { font: 800 .9rem/1 var(--round); color: #7a4a1d; background: #f6ead2; border-radius: 999px; padding: 4px 10px; margin-top: 2px; white-space: nowrap; }
+.mascot .bob { animation: bob 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px) scaleY(1.02); } }
+.mascot .eyes { animation: blink 4.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.mascot .arm { transform-box: view-box; transform-origin: 86px 90px; }
+.greet.waving .arm { animation: wave 2.2s ease-in-out; }
+@keyframes wave { 0% { transform: rotate(0); } 15% { transform: rotate(-145deg); } 30% { transform: rotate(-110deg); } 45% { transform: rotate(-150deg); } 60% { transform: rotate(-110deg); } 75% { transform: rotate(-145deg); } 100% { transform: rotate(0); } }
+.mascot .mouth { transform-box: fill-box; transform-origin: 50% 0; }
+.greet.talking .mouth { animation: talk .16s ease-in-out infinite alternate; }
+@keyframes talk { from { transform: scaleY(.35); } to { transform: scaleY(1.35); } }
+.greet.anim .mascot { animation: hop-in .85s cubic-bezier(.3,1.6,.5,1) .2s both; }
+@keyframes hop-in { 0% { transform: translateY(70px) scale(.3); opacity: 0; } 50% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.greet.anim .bubble { animation: bubble-in .5s cubic-bezier(.3,1.5,.5,1) .75s both; }
+@keyframes bubble-in { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.bubble { position: relative; flex: 1; min-width: 0; background: #fff; border-radius: 18px; padding: 10px 40px 10px 14px; transform-origin: left center; box-shadow: 0 0 0 3px var(--gold), 0 6px 0 3px rgba(0,0,0,.07); }
+.bubble::before, .bubble::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; border-style: solid; border-color: transparent; }
+.bubble::before { left: -15px; margin-top: -11px; border-width: 11px 15px 11px 0; border-right-color: var(--gold); }
+.bubble::after { left: -10px; margin-top: -8px; border-width: 8px 11px 8px 0; border-right-color: #fff; }
+.bubble .g2 { margin: 0; font: 800 1.2rem/1.3 var(--round); color: #3a2a1a; min-height: 1.3em; }
+.bubble .gen { margin: 3px 0 0; font-size: .98rem; line-height: 1.35; font-style: italic; color: var(--muted); opacity: 0; transform: translateY(4px); transition: opacity .45s, transform .45s; }
+.bubble .gen.show { opacity: 1; transform: none; }
+.bubble .say { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f6ead2; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
+.bubble .say:focus-visible { outline: 3px solid #b5262f; outline-offset: 2px; }
+@media (max-width: 420px) { .bubble .g2 { font-size: 1.05rem; } .bubble .gen { font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.from-door, .card.reveal .top, .card.reveal .fact, .card.reveal .words, .card.reveal .btns, .greet.anim .mascot, .greet.anim .bubble,
+  .mascot .bob, .mascot .eyes, .greet.waving .arm, .greet.talking .mouth, .slot.glowing::after, .slot.unwrapping .door { animation: none !important; }
+}
+
+.card .close { color: var(--snow); background: #3a2a1a; }
+
+/* Setup screen */
+.setup { position: fixed; inset: 0; z-index: 25; background: rgba(20,8,4,.8); display: grid; place-items: center; overflow-y: auto; padding: 16px; }
+.setup form { color: var(--ink); width: min(520px, 100%); box-sizing: border-box; border-radius: 24px; border: 9px solid transparent;
+  background: linear-gradient(var(--cream), var(--cream)) padding-box, repeating-linear-gradient(45deg, var(--b) 0 12px, #fff 12px 24px) border-box;
+  padding: 18px clamp(16px, 4vw, 28px) 22px; display: flex; flex-direction: column; gap: 14px; animation: pop .55s cubic-bezier(.3,1.5,.5,1); }
+.setup h2 { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1.05; margin: 0; color: #b5262f; text-align: center; }
+.setup .lead { margin: 0; text-align: center; color: var(--muted); }
+.setup label.big, .setup legend { font: 800 1.05rem var(--round); color: #3a2a1a; }
+.setup fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.setup input[type=text] { font: 700 1.3rem var(--body); padding: 10px 14px; border-radius: 12px; border: 2px solid #d9c6a6; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box; }
+.setup input[type=text]:focus { outline: 3px solid var(--gold); border-color: var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; font: 800 1.1rem var(--round); color: var(--ink); }
+.chips input { position: absolute; opacity: 0; }
+.chips label > span { display: grid; grid-auto-flow: column; gap: 6px; place-items: center; min-width: 46px; height: 46px; padding: 0 14px; border-radius: 999px; background: #fff; border: 2px solid #d9c6a6; cursor: pointer; box-sizing: border-box; }
+.chips input:checked + span { background: var(--gold); border-color: #b8862a; }
+.chips input:focus-visible + span { outline: 3px solid #b5262f; outline-offset: 2px; }
+.setup .hint { margin: 0; font-size: .9rem; color: var(--muted); }
+.setup .go { font: 800 1.25rem var(--round); border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; color: var(--snow); background: #b5262f; }
+.setup .share { font: 700 .95rem var(--body); border: 0; background: none; color: #3a2a1a; text-decoration: underline; cursor: pointer; }
+.vrow { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 8px; align-items: center; }
+.vrow label { font: 800 1rem var(--round); color: #3a2a1a; }
+.vrow select { font: 700 1rem var(--body); padding: 8px 10px; border-radius: 12px; border: 2px solid #d9c6a6; background: #fff; color: var(--ink); min-width: 0; width: 100%; }
+.vrow .try { font: 800 .95rem var(--round); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--gold); color: var(--ink); white-space: nowrap; }
+@media (max-width: 420px) { .vrow { grid-template-columns: 1fr auto; } .vrow label { grid-column: 1 / -1; } }
+.vnote { margin: 0; padding: 10px 14px; border-radius: 14px; background: #fde8e4; color: #7a1f14; font-size: .95rem; line-height: 1.4; }
+.setup .err { color: #b5262f; font-weight: 700; margin: 0; min-height: 1.2em; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .slot, .door { border-radius: 8px; } .door .num { width: 1.6em; height: 1.6em; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Selling layer */
+.sellbar { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sellbar .newmonth { margin: 0; background: var(--gold); color: var(--ink); font: 800 1rem var(--round); border-radius: 999px; padding: 8px 16px; }
+.sellbar .nextmonth { font: 800 1rem var(--round); color: var(--snow); background: #b5262f; border-radius: 999px; padding: 9px 18px; text-decoration: none; box-shadow: 0 0 0 3px var(--gold); }
+.sellbar .yearlink { color: #f3e3d6; font-size: .9rem; }
+.madein a { color: inherit; }
+.setup .parent { border-top: 2px dashed #d9c6a6; padding-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.setup .parent a { color: #3a2a1a; font-weight: 700; }
+.setup .lockhelp { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.setup .lockhelp a { color: #3a2a1a; font-weight: 700; }
+#lock { z-index: 30; }
+#codeIn { text-transform: uppercase; letter-spacing: .06em; }
+html:not(.ready) .wrap { visibility: hidden; }
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div class="bunting" id="bunting" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="tools">
+      <button class="gear" id="gearBtn" type="button"></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" type="button" data-lang="en">English</button>
+        <button id="lang-2" type="button" data-lang="2"></button>
+      </div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="edition" id="edition"></p>
+    <p class="sub" id="sub"></p>
+    <div class="status" id="status"></div>
+    <div class="remind-wrap">
+      <button class="remind" id="remindBtn" type="button" aria-expanded="false" aria-controls="remindPanel"></button>
+      <div class="remind-panel" id="remindPanel" hidden><p id="remindLead"></p><a id="icsLink" download="two-country-calendar-reminders.ics">Add to iPhone, iPad or Mac calendar</a><a id="gcalLink" target="_blank" rel="noopener"></a><a href="help.html#skylight">Skylight or another wall calendar? Here's how</a></div>
+    </div>
+    <p class="preview-note" id="previewNote" hidden></p>
+    <div class="sellbar" id="sellBar" hidden></div>
+  </header>
+  <div class="monthbar">
+    <button class="arrow" id="prevM" type="button">‹</button>
+    <h2 id="monthName"></h2>
+    <button class="arrow" id="nextM" type="button">›</button>
+  </div>
+  <div class="board">
+    <span class="corner tl" id="cornerL" aria-hidden="true"></span><span class="corner tr" id="cornerR" aria-hidden="true"></span>
+    <div class="dow" id="dow" aria-hidden="true"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer><div id="foot"></div><div class="madein"><a href="help.html">Help &amp; privacy</a> · © Two-Country Calendar</div></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="setup" id="lock" hidden>
+  <form id="lockForm" novalidate aria-labelledby="lockTitle">
+    <h2 id="lockTitle">Two-Country Calendar</h2>
+    <p class="lead" id="lockLead">For a grown-up: type the unlock code from your PDF.</p>
+    <label class="big" for="codeIn">Unlock code</label>
+    <input type="text" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Example: JAN27-ABCD-EFGH">
+    <p class="err" id="lockErr" role="alert"></p>
+    <button class="go" type="submit">Unlock 🔓</button>
+    <p class="hint lockhelp"><a href="help.html">Help</a><a id="lockShop" target="_blank" rel="noopener" hidden>Get a code in our Etsy shop</a></p>
+  </form>
+</div>
+<div class="setup" id="setup" hidden>
+  <form id="setupForm" novalidate aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Let's set up the calendar</h2>
+    <p class="lead">For a grown-up: who will open a door each day?</p>
+    <label class="big" for="nameIn">Child's first name</label>
+    <input type="text" id="nameIn" maxlength="24" autocomplete="off" placeholder="First name">
+    <fieldset><legend>Age</legend><div class="chips" id="ageChips"></div>
+      <p class="hint">Each age from 1 to 10 has its own facts, written for that age.</p></fieldset>
+    <fieldset><legend>Second language (English is always there)</legend><div class="chips">
+      <label><input type="radio" name="l2" value="fr" checked><span><span class="flag fr"></span>Français</span></label>
+      <label><input type="radio" name="l2" value="es"><span><span class="flag es"></span>Español</span></label>
+      <label><input type="radio" name="l2" value="de"><span><span class="flag de"></span>Deutsch</span></label>
+      <label><input type="radio" name="l2" value="it"><span><span class="flag it"></span>Italiano</span></label>
+    </div><p class="hint">Each day pairs a fact about America with one about France, Spain, Germany or Italy.</p></fieldset>
+    <fieldset id="voiceSet"><legend>Read-aloud voices on this device</legend>
+      <div class="vrow"><label for="voiceEn">English</label><select id="voiceEn"></select><button type="button" class="try" data-l="en">▶ Try</button></div>
+      <div class="vrow"><label for="voice2" id="voice2Label">Français</label><select id="voice2"></select><button type="button" class="try" data-l="2">▶ Try</button></div>
+      <p class="hint" id="voiceHint">The most natural voice is picked automatically (★ marks the best ones). Sounds robotic? On iPhone or iPad, download an “Enhanced” or “Premium” voice in Settings › Accessibility › Spoken Content › Voices. In Chrome or Edge, the Google and “Natural” voices sound best.</p></fieldset>
+    <p class="err" id="setupErr" role="alert"></p>
+    <button class="go" type="submit">Start the calendar 🗓️</button>
+    <button class="share" id="shareBtn" type="button">Copy a link with these settings</button>
+    <div class="parent"><p class="hint"><b>For grown-ups</b></p>
+      <button class="share" id="addCodeBtn" type="button">Enter another unlock code</button>
+      <a href="help.html">Help &amp; privacy</a>
+      <a id="reviewLink" href="https://www.etsy.com/your/purchases" target="_blank" rel="noopener" hidden>Enjoying it? Leave a review on Etsy</a>
+      <a id="feedbackLink" target="_blank" rel="noopener" hidden>Send us feedback (tap “Message” in our Etsy shop)</a>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="greet" id="greet"><div class="mascot" id="mascot"></div><div class="bubble"><p class="g2" id="greet2"></p><p class="gen" id="greetEn" lang="en"></p><button class="say" id="sayBtn" type="button" aria-label="Say it again">🔊</button></div></div>
+    <div class="top"><div class="day" id="cardDay"></div><h2 id="cardTitle"></h2></div>
+    <div class="fact us"><div class="where"><span class="flag us"></span><span id="usLabel"></span></div><p id="cardUS" lang="en"></p><p class="tr" id="cardUStr"></p></div>
+    <div class="fact" id="factTwo"><div class="where"><span class="flag" id="flagTwo"></span><span id="twoLabel"></span></div><p id="cardTwo"></p><p class="tr" id="cardTwoTr" lang="en"></p></div>
+    <div class="words"><div class="wh" id="wordHead"></div><div class="word" id="cardWord"></div></div>
+    <p class="vnote" id="voiceNote" role="status" hidden></p>
+    <div class="btns">
+      <button class="read" id="readBtn" type="button"></button>
+      <button class="close" id="closeBtn" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<script type="text/plain" id="appCode">
+/* ======================================================================
+   CONTENT, built from content/*.json by build.py. One entry per calendar day "MM-DD":
+   {date, pic, season, t [title en, fr, es, de, it],
+    ages: {1..10: {us [en, fr, es, de, it], fr [fr, en], es [es, en], de [de, en], it [it, en], w [en, fr, es, de, it]}}}
+   ====================================================================== */
+const DAYS = (window.__DAYS || []);
+const BY = Object.fromEntries(DAYS.map(d => [d.date, d]));
+const ART_URL = "";
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const LANGS = ["fr", "es", "de", "it"];
+const IDX = { en: 0, fr: 1, es: 2, de: 3, it: 4 };
+const preview = false;
+const HASH = new URLSearchParams(location.hash.slice(1));
+const clean = s => String(s || "").replace(/\s+/g, " ").trim().slice(0, 24);
+let cfg = store.get("bdc-cfg", null);
+if (HASH.get("name") && HASH.get("age")) {
+  cfg = { name: clean(HASH.get("name")), age: Math.min(10, Math.max(1, parseInt(HASH.get("age"), 10) || 1)), l2: LANGS.includes(HASH.get("lang")) ? HASH.get("lang") : "fr" };
+  store.set("bdc-cfg", cfg);
+}
+if (cfg && !LANGS.includes(cfg.l2)) cfg.l2 = "fr";
+const NAME = () => cfg ? cfg.name : "";
+const AGE = () => cfg ? cfg.age : 1;
+const L2 = () => cfg ? cfg.l2 : "fr";
+let lang = store.get("bdc-lang", "en") === "en" ? "en" : "2";
+const ui = () => lang === "en" ? "en" : L2();
+const LOCALE = { en: "en-US", fr: "fr-FR", es: "es-ES", de: "de-DE", it: "it-IT" };
+const LANG_NAME = { fr: "Français", es: "Español", de: "Deutsch", it: "Italiano" };
+const COUNTRY = { en: { fr: "France", es: "Spain", de: "Germany", it: "Italy" }, fr: { fr: "la France" }, es: { es: "España" }, de: { de: "Deutschland" }, it: { it: "l'Italia" } };
+const deGen = n => /[sßxz]$/i.test(n) ? n + "’" : n + "s";
+const SEASON = m => (m === 11 || m <= 1) ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "autumn"; // m is 0-based
+
+const UI = {
+  en: { title: n => `${n}'s Two-Country Calendar`, sub: l2 => `Open one door every day for fun facts about the United States and ${COUNTRY.en[l2]}, in English and ${{ fr: "French", es: "Spanish", de: "German", it: "Italian" }[l2]}.`,
+        edition: a => `Age ${a}`, gear: "⚙️ Name, age, language",
+        today: d => `Today is ${d}. Your door is glowing!`, opened: (n) => `⭐ ${n} ${n === 1 ? "door" : "doors"} opened this month`,
+        locked: d => `Not yet! This door opens on ${d}.`, soon: "New doors are on the way!", us: "In the United States", fr: "In France", es: "In Spain", de: "In Germany", it: "In Italy",
+        word: "Word of the day", close: "Close", read: "🔊 Read to me", foot: n => `Made with love for ${n}`, preview: "Preview mode: every door is unlocked.",
+        remind: "📅 Add a daily reminder", remindLead: "For a grown-up: get a reminder at 8 AM every day.", gcal: "Add to Google Calendar",
+        evTitle: n => `🗓️ ${n}'s daily door`, evBody: n => `Time to open today's door in ${n}'s Two-Country Calendar!`,
+        season: { autumn: "Fall", winter: "Winter", spring: "Spring", summer: "Summer" }, prev: "Previous month", next: "Next month" },
+  fr: { title: n => `Le calendrier des deux pays de ${n}`, sub: () => "Ouvre une porte chaque jour pour découvrir des choses amusantes sur les États-Unis et la France, en anglais et en français.",
+        edition: a => `${a} ${a === 1 ? "an" : "ans"}`, gear: "⚙️ Prénom, âge, langue",
+        today: d => `Aujourd'hui, c'est le ${d}. Ta porte brille !`, opened: n => `⭐ ${n} ${n === 1 ? "porte ouverte" : "portes ouvertes"} ce mois-ci`,
+        locked: d => `Pas encore ! Cette porte s'ouvre le ${d}.`, soon: "De nouvelles portes arrivent bientôt !", us: "Aux États-Unis", fr: "En France",
+        word: "Le mot du jour", close: "Fermer", read: "🔊 Lis-moi", foot: n => `Fait avec amour pour ${n}`, preview: "Mode aperçu : toutes les portes sont ouvertes.",
+        remind: "📅 Ajouter un rappel chaque jour", remindLead: "Pour un adulte : un rappel à 8 h chaque jour.", gcal: "Ajouter à Google Agenda",
+        evTitle: n => `🗓️ La porte du jour de ${n}`, evBody: n => `C'est l'heure d'ouvrir la porte du jour du calendrier de ${n} !`,
+        season: { autumn: "Automne", winter: "Hiver", spring: "Printemps", summer: "Été" }, prev: "Mois précédent", next: "Mois suivant" },
+  es: { title: n => `El calendario de dos países de ${n}`, sub: () => "Abre una puerta cada día y descubre cosas divertidas de Estados Unidos y España, en inglés y en español.",
+        edition: a => `${a} ${a === 1 ? "año" : "años"}`, gear: "⚙️ Nombre, edad, idioma",
+        today: d => `Hoy es ${d}. ¡Tu puerta brilla!`, opened: n => `⭐ ${n} ${n === 1 ? "puerta abierta" : "puertas abiertas"} este mes`,
+        locked: d => `¡Todavía no! Esta puerta se abre el ${d}.`, soon: "¡Pronto llegan puertas nuevas!", us: "En Estados Unidos", es: "En España",
+        word: "La palabra del día", close: "Cerrar", read: "🔊 Léemelo", foot: n => `Hecho con amor para ${n}`, preview: "Vista previa: todas las puertas están abiertas.",
+        remind: "📅 Añadir un recordatorio diario", remindLead: "Para un adulto: un recordatorio a las 8 de la mañana cada día.", gcal: "Añadir a Google Calendar",
+        evTitle: n => `🗓️ La puerta del día de ${n}`, evBody: n => `¡Es hora de abrir la puerta de hoy del calendario de ${n}!`,
+        season: { autumn: "Otoño", winter: "Invierno", spring: "Primavera", summer: "Verano" }, prev: "Mes anterior", next: "Mes siguiente" },
+  de: { title: n => `${deGen(n)} Zwei-Länder-Kalender`, sub: () => "Öffne jeden Tag ein Türchen und entdecke lustige Dinge über die USA und Deutschland, auf Englisch und auf Deutsch.",
+        edition: a => a === 1 ? "1 Jahr" : `${a} Jahre`, gear: "⚙️ Name, Alter, Sprache",
+        today: d => `Heute ist ${d.replace(", ", ", der ")}. Dein Türchen leuchtet!`, opened: n => `⭐ ${n} ${n === 1 ? "Türchen" : "Türchen"} in diesem Monat geöffnet`,
+        locked: d => `Noch nicht! Dieses Türchen öffnet sich am ${d}.`, soon: "Neue Türchen kommen bald!", us: "In den USA", de: "In Deutschland",
+        word: "Das Wort des Tages", close: "Schließen", read: "🔊 Lies mir vor", foot: n => `Mit Liebe gemacht für ${n}`, preview: "Vorschau: Alle Türchen sind offen.",
+        remind: "📅 Tägliche Erinnerung hinzufügen", remindLead: "Für Erwachsene: jeden Tag eine Erinnerung um 8 Uhr.", gcal: "Zu Google Kalender hinzufügen",
+        evTitle: n => `🗓️ ${deGen(n)} Türchen des Tages`, evBody: n => `Zeit, das heutige Türchen in ${deGen(n)} Kalender zu öffnen!`,
+        season: { autumn: "Herbst", winter: "Winter", spring: "Frühling", summer: "Sommer" }, prev: "Voriger Monat", next: "Nächster Monat" },
+  it: { title: n => `Il calendario dei due paesi di ${n}`, sub: () => "Apri una porticina ogni giorno e scopri cose divertenti sugli Stati Uniti e sull'Italia, in inglese e in italiano.",
+        edition: a => `${a} ${a === 1 ? "anno" : "anni"}`, gear: "⚙️ Nome, età, lingua",
+        today: d => `Oggi è ${d}. La tua porticina brilla!`, opened: n => `⭐ ${n} ${n === 1 ? "porticina aperta" : "porticine aperte"} questo mese`,
+        locked: d => `Non ancora! Questa porticina si apre ${d}.`, soon: "Presto arrivano nuove porticine!", us: "Negli Stati Uniti", it: "In Italia",
+        word: "La parola del giorno", close: "Chiudi", read: "🔊 Leggimelo", foot: n => `Fatto con amore per ${n}`, preview: "Anteprima: tutte le porticine sono aperte.",
+        remind: "📅 Aggiungi un promemoria giornaliero", remindLead: "Per un adulto: un promemoria alle 8 ogni giorno.", gcal: "Aggiungi a Google Calendar",
+        evTitle: n => `🗓️ La porticina del giorno di ${n}`, evBody: n => `È ora di aprire la porticina di oggi nel calendario di ${n}!`,
+        season: { autumn: "Autunno", winter: "Inverno", spring: "Primavera", summer: "Estate" }, prev: "Mese precedente", next: "Mese successivo" }
+};
+/* Dates written the way each language says them */
+function fmtDay(date, u, withWeekday) {
+  const d = date.getDate();
+  const opts = withWeekday ? { weekday: "long", month: "long", day: "numeric" } : { month: "long", day: "numeric" };
+  if (u === "fr" && d === 1) return (withWeekday ? date.toLocaleDateString("fr-FR", { weekday: "long" }) + " " : "") + "1er " + date.toLocaleDateString("fr-FR", { month: "long" });
+  if (u === "it") { const art = d === 1 ? "il 1º" : (d === 8 || d === 11) ? "l'" + d : "il " + d; return (withWeekday ? date.toLocaleDateString("it-IT", { weekday: "long" }) + " " : "") + art.replace(/^il |^l'/, withWeekday ? "" : "$&") + " " + date.toLocaleDateString("it-IT", { month: "long" }); }
+  if (u === "es") return (withWeekday ? date.toLocaleDateString("es-ES", { weekday: "long" }) + ", " : "") + d + " de " + date.toLocaleDateString("es-ES", { month: "long" });
+  return date.toLocaleDateString(LOCALE[u], opts);
+}
+const key = (m, d) => String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+const now0 = new Date();
+const YEAR = now0.getFullYear();
+let viewM = now0.getMonth();
+const monthsWithContent = () => [...new Set(DAYS.map(d => +d.date.slice(0, 2) - 1).concat(now0.getMonth() < 11 ? [now0.getMonth(), now0.getMonth() + 1] : [now0.getMonth()]))].sort((a, b) => a - b);
+const isOpenable = (m, d) => {
+  if (preview) return true;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return new Date(YEAR, m, d) <= t;
+};
+const openedKey = () => `bdc-opened-${YEAR}-${NAME().toLowerCase()}-${AGE()}-${L2()}`;
+let opened = new Set(store.get(openedKey(), []));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+
+/* Bunting */
+function buildBunting() {
+  const g = $("bunting"), n = Math.ceil(innerWidth / 46) + 1;
+  if (g.children.length === n) return;
+  g.innerHTML = ""; for (let i = 0; i < n; i++) g.insertAdjacentHTML("beforeend", '<div class="pen"><i></i></div>');
+}
+
+/* Board */
+const CORNERS = { autumn: ["🍁", "🍂"], winter: ["❄️", "⛄"], spring: ["🌷", "🌼"], summer: ["☀️", "🌊"] };
+function buildBoard() {
+  const u = ui(), t = UI[u], season = SEASON(viewM);
+  document.documentElement.dataset.season = season;
+  $("cornerL").textContent = CORNERS[season][0]; $("cornerR").textContent = CORNERS[season][1];
+  const first = new Date(YEAR, viewM, 1);
+  $("monthName").innerHTML = "";
+  $("monthName").append(first.toLocaleDateString(LOCALE[u], { month: "long", year: "numeric" }));
+  const s = document.createElement("span"); s.className = "season"; s.textContent = t.season[season]; $("monthName").append(s);
+  const months = monthsWithContent();
+  $("prevM").disabled = viewM <= months[0]; $("nextM").disabled = viewM >= months[months.length - 1];
+  $("prevM").setAttribute("aria-label", t.prev); $("nextM").setAttribute("aria-label", t.next);
+  // weekday headers, Sunday first like American calendars
+  $("dow").innerHTML = "";
+  for (let i = 0; i < 7; i++) { const sp = document.createElement("span"); sp.textContent = new Date(2023, 0, 1 + i).toLocaleDateString(LOCALE[u], { weekday: "short" }).replace(".", ""); $("dow").append(sp); }
+  const grid = $("grid"); grid.innerHTML = "";
+  for (let i = 0; i < first.getDay(); i++) grid.insertAdjacentHTML("beforeend", '<div class="slot blank"></div>');
+  const n = new Date(YEAR, viewM + 1, 0).getDate(), todayD = new Date();
+  for (let d = 1; d <= n; d++) {
+    const k = key(viewM, d), info = BY[k], slot = document.createElement("div");
+    slot.dataset.day = d;
+    if (!info) { slot.className = "slot soon"; slot.innerHTML = `<span>${d}</span>`; slot.title = t.soon; grid.append(slot); continue; }
+    slot.className = "slot";
+    const ok = isOpenable(viewM, d), isToday = todayD.getMonth() === viewM && todayD.getDate() === d;
+    const w = (d + Math.floor((d + first.getDay() - 1) / 7)) % 4;
+    slot.innerHTML = `<button class="peek" type="button" tabindex="-1" aria-hidden="true">${info.pic}<span class="chk">✅</span></button>
+      <button class="door w${w}${ok ? "" : " locked"}${isToday && !opened.has(k) ? " today" : ""}" type="button" aria-label="${ok ? fmtDay(new Date(YEAR, viewM, d), u) : t.locked(fmtDay(new Date(YEAR, viewM, d), u))}"><span class="num">${d}</span>${ok ? "" : '<span class="lock" aria-hidden="true">🔒</span>'}</button>`;
+    if (opened.has(k) && ok) slot.classList.add("opened");
+    slot.querySelector(".door").addEventListener("click", () => openDoor(k, viewM, d, slot));
+    slot.querySelector(".peek").addEventListener("click", () => showCard(k));
+    grid.append(slot);
+  }
+}
+
+function render() {
+  if (!cfg) { showSetup(); return; }
+  const u = ui(), t = UI[u];
+  document.documentElement.lang = u;
+  document.title = "Two-Country Calendar";
+  $("title").textContent = t.title(NAME());
+  $("edition").textContent = t.edition(AGE());
+  $("sub").textContent = t.sub(L2());
+  const count = [...opened].filter(k => +k.slice(0, 2) - 1 === now0.getMonth()).length;
+  $("status").textContent = BY[key(now0.getMonth(), now0.getDate())] ? t.today(fmtDay(new Date(), u, true)) : t.opened(count);
+  $("previewNote").hidden = !preview; $("previewNote").textContent = t.preview;
+  $("foot").textContent = t.foot(NAME());
+  $("gearBtn").textContent = t.gear;
+  $("usLabel").textContent = t.us; $("closeBtn").textContent = t.close; $("readBtn").textContent = t.read; $("wordHead").textContent = t.word;
+  $("readBtn").hidden = false;
+  $("lang-2").textContent = LANG_NAME[L2()];
+  ["en", "2"].forEach(l => $("lang-" + l).setAttribute("aria-pressed", String(l === lang)));
+  fillRemind(t);
+  buildBoard();
+  if (currentKey) fillCard(currentKey);
+}
+
+let toastTimer;
+function toast(msg) { const e = $("toast"); e.textContent = msg; e.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove("show"), 2400); }
+
+function openDoor(k, m, d, slot) {
+  unlockAudio();
+  const door = slot.querySelector(".door");
+  if (!isOpenable(m, d)) { door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake"); toast(UI[ui()].locked(fmtDay(new Date(YEAR, m, d), ui()))); return; }
+  if (!opened.has(k)) { opened.add(k); store.set(openedKey(), [...opened]); }
+  door.classList.remove("today"); slot.classList.add("unwrapping");
+  const r = slot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  setTimeout(() => { slot.classList.add("opened", "glowing"); burst(x, y, 70); }, reduce ? 0 : 650);
+  setTimeout(() => burst(x, y, 40), reduce ? 0 : 900);
+  setTimeout(() => { slot.classList.remove("unwrapping", "glowing"); showCard(k, { x, y, fresh: true }); render(); }, reduce ? 0 : 1300);
+}
+
+/* Card */
+let currentKey = null;
+function fillCard(k) {
+  const info = BY[k], a = info.ages[AGE()] || info.ages[Object.keys(info.ages)[0]], u = ui(), t = UI[u], l2 = L2();
+  const date = new Date(YEAR, +k.slice(0, 2) - 1, +k.slice(3));
+  document.querySelector(".card").classList.toggle("older", AGE() >= 5);
+  $("cardDay").textContent = fmtDay(date, u, true);
+  $("cardTitle").textContent = info.t[IDX[u]];
+  $("cardUS").textContent = a.us[0];
+  $("cardUStr").textContent = a.us[IDX[l2]]; $("cardUStr").lang = l2;
+  $("factTwo").className = "fact " + l2; $("flagTwo").className = "flag " + l2;
+  $("twoLabel").textContent = UI[u][l2] || UI.en[l2];
+  $("cardTwo").textContent = a[l2][0]; $("cardTwo").lang = l2;
+  $("cardTwoTr").textContent = a[l2][1];
+  const W = $("cardWord"); W.innerHTML = "";
+  const b1 = document.createElement("b"), b2 = document.createElement("b");
+  b1.textContent = a.w[0]; b1.lang = "en"; b2.textContent = a.w[IDX[l2]]; b2.lang = l2;
+  W.append(b1, " = ", b2);
+}
+function showCard(k, from) {
+  if (!BY[k]) return;
+  currentKey = k; fillCard(k); loadRec(k, AGE()).then(r => { if (currentKey === k) recNow = r; });
+  const card = document.querySelector(".card");
+  card.classList.remove("from-door", "reveal");
+  $("overlay").hidden = false; card.scrollTop = 0;
+  if (!reduce) {
+    if (from) { card.style.setProperty("--fx", (from.x - innerWidth / 2) + "px"); card.style.setProperty("--fy", (from.y - innerHeight / 2) + "px"); }
+    void card.offsetWidth; card.classList.add(from ? "from-door" : "reveal");
+    if (from) card.classList.add("reveal");
+  }
+  startStage(k); $("closeBtn").focus({ preventScroll: true });
+  greet(k, !!(from && from.fresh)); checkVoices();
+}
+function closeCard() {
+  $("overlay").hidden = true; stopStage(); stopGreet();
+  stopSpeech();
+  currentKey = null;
+}
+$("closeBtn").addEventListener("click", closeCard);
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeCard(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (currentKey) closeCard(); else if (cfg && !$("setup").hidden) $("setup").hidden = true;
+});
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("bdc-lang", lang); render(); }));
+$("prevM").addEventListener("click", () => { const ms = monthsWithContent(); const i = ms.indexOf(viewM); if (i > 0) { viewM = ms[i - 1]; render(); } });
+$("nextM").addEventListener("click", () => { const ms = monthsWithContent(); const i = ms.indexOf(viewM); if (i < ms.length - 1) { viewM = ms[i + 1]; render(); } });
+
+/* ======================================================================
+   VOICES: the browser's own speech. Quality depends on the device, so we rank every
+   installed voice and use the most natural one for each language (US English, France French,
+   Spain Spanish, Germany German, Italy Italian). A grown-up can also pick one in the settings.
+   ====================================================================== */
+const HAS_TTS = "speechSynthesis" in window;
+let speaking = false;
+let VOICES = [];
+function loadVoices() { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) { VOICES = []; } fillVoicePickers(); }
+const GOOD_NAMES = {
+  en: /samantha|ava|allison|susan|zoe|nicky|evan|tom|joelle|noelle|nathan|aria|jenny|guy|michelle|emma|ana\b/i,
+  fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|denise|henri|eloise|vivienne|remy/i,
+  es: /m[óo]nica|marisol|jorge|elvira|alvaro|[áa]lvaro|helena|lucia|luc[íi]a|abril/i,
+  de: /anna|petra|helena|markus|yannick|katja|conrad|amala|seraphina|florian|vicki|hans/i,
+  it: /alice|federica|emma|luca|paola|elsa|isabella|diego|giuseppe|bianca/i
+};
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|fred|junior|ralph|kathy|princess|espeak/i;
+const ROBOTIC = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b|desktop|compact/i;
+const voiceLang = v => (v.lang || "").replace("_", "-").toLowerCase();
+function voiceScore(v, l) {
+  const vl = voiceLang(v), want = LOCALE[l].toLowerCase();
+  if (!vl.startsWith(l)) return -1e9;
+  let sc = 0, n = v.name || "";
+  if (vl === want) sc += 40;                                   // es-ES rather than es-MX, en-US rather than en-GB
+  if (/natural|neural/i.test(n)) sc += 120;                    // Edge and Windows "Online (Natural)" voices
+  if (/premium/i.test(n)) sc += 100;                           // Apple premium voices
+  if (/enhanced|improved/i.test(n)) sc += 80;                  // Apple enhanced voices
+  if (/siri/i.test(n)) sc += 70;
+  if (/online/i.test(n)) sc += 50;
+  if (/google/i.test(n)) sc += 45;                             // Chrome's Google voices
+  if (GOOD_NAMES[l].test(n)) sc += 30;
+  if (ROBOTIC.test(n)) sc -= 60;
+  if (NOVELTY.test(n)) sc -= 500;
+  if (v.default) sc += 2;
+  return sc;
+}
+const voicePrefKey = l => "bdc-voice-" + l;
+const BAD_VOICES = new Set();   // voices that failed on this device during this visit
+function rankedVoices(l) {
+  const mine = VOICES.filter(v => voiceLang(v).startsWith(l) && !BAD_VOICES.has(v.voiceURI)).sort((a, b) => voiceScore(b, l) - voiceScore(a, l));
+  const chosen = store.get(voicePrefKey(l), ""), i = mine.findIndex(v => v.voiceURI === chosen);
+  if (i > 0) mine.unshift(mine.splice(i, 1)[0]);
+  return mine;
+}
+function pickVoice(l) { return rankedVoices(l)[0] || null; }
+/* Chrome stops long utterances after about 15 seconds with its online voices, so speak sentence by sentence */
+const sentences = t => (String(t).match(/[^.!?…]+[.!?…]+[»"”“«]*|[^.!?…]+$/g) || [String(t)]).map(x => x.trim()).filter(Boolean);
+
+/* One line at a time, in order. Each line waits for the one before it to finish, so switching between
+   English and the second language works on every browser. If a voice fails or never starts
+   (some online voices do this inside embedded pages), the same line is retried with the next-best voice,
+   then with no named voice at all. If nothing works, the card says which language is missing. */
+/* Studio recordings (Google Chirp 3 HD). audio/MM-DD-LANG.json holds, for each age, "lang|text" mapped to a base64 MP3.
+   A line with a recording plays it; anything else (like the greeting with the child's name) uses the device voice. */
+const REC = {};
+function loadRec(k, age) {
+  const one = l => { const id = k + "-" + l;
+    if (!REC[id]) REC[id] = sellAudio(id);
+    return REC[id]; };
+  return Promise.all([one("en"), one(L2())]).then(([a, b]) => ({ ...(a[age] || {}), ...(b[age] || {}) }));
+}
+let recNow = {};
+const player = new Audio(); player.preload = "auto";
+const SILENT = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+function unlockAudio() { try { player.src = SILENT; const p = player.play(); if (p) p.catch(() => {}); } catch (e) {} }
+function playClip(it, run, next) {
+  let over = false;
+  const done = ok => {
+    if (over || run !== speechRun) return; over = true; player.onended = player.onerror = player.onplaying = null;
+    if (ok) { if (it.onend) it.onend(); next(); } else if (HAS_TTS && !it.altClip && it.text) { const t = { ...it }; delete t.clip; sayOne(t, run, 0, next); } else { if (it.onend) it.onend(); next(); }
+  };
+  player.onplaying = () => { if (it.onstart) it.onstart(); };
+  player.onended = () => done(true);
+  player.onerror = () => done(false);
+  try { player.src = "data:audio/mpeg;base64," + it.clip; const p = player.play(); if (p) p.catch(() => done(false)); } catch (e) { done(false); }
+}
+let speechRun = 0;
+function stopSpeech() { speechRun++; try { speechSynthesis.cancel(); } catch (e) {} try { player.pause(); } catch (e) {} speaking = false; const g = $("greet"); if (g) g.classList.remove("talking"); }
+function playLines(lines, done) {
+  stopSpeech();
+  const run = speechRun, items = [];
+  lines.forEach(ln => {
+    const clip = recNow[ln.l + "|" + ln.text], alt = ln.alt ? recNow[ln.l + "|" + ln.alt] : null;
+    if (clip) items.push({ ...ln, clip, first: true });
+    else if (alt && (!HAS_TTS || !pickVoice(ln.l))) items.push({ ...ln, clip: alt, first: true });
+    else if (alt) items.push({ ...ln, altClip: alt, first: true });
+    else sentences(ln.text).forEach((t, i) => items.push({ ...ln, text: t, first: i === 0 }));
+  });
+  let k = 0;
+  const next = () => {
+    if (run !== speechRun) return;
+    if (k >= items.length) { done && done(); return; }
+    const it = items[k++];
+    if (it.clip) playClip(it, run, next); else if (HAS_TTS) sayOne(it, run, 0, next); else next();
+  };
+  next();
+}
+function sayOne(it, run, attempt, next) {
+  const v = attempt < 6 ? pickVoice(it.l) : null;   // failed voices are dropped from the ranking, so the next-best comes up
+  const ut = new SpeechSynthesisUtterance(it.text);
+  ut.lang = LOCALE[it.l]; if (v) ut.voice = v;
+  ut.rate = (AGE() <= 3 ? .86 : .93) * (it.rate || 1); ut.pitch = it.pitch || 1;
+  let started = false, over = false; const t0 = Date.now();
+  const finish = ok => {
+    if (over || run !== speechRun) return; over = true; clearTimeout(watch);
+    if (ok) { if (it.onend) it.onend(); next(); return; }
+    if (v) { BAD_VOICES.add(v.voiceURI); sayOne(it, run, attempt + 1, next); return; }   // try the next voice
+    if (it.altClip) { playClip({ ...it, clip: it.altClip, altClip: null }, run, next); return; }
+    voiceMissing(it.l); if (it.onend) it.onend(); next();                                // give up on this line, keep going
+  };
+  ut.onstart = () => { started = true; if (it.onstart) it.onstart(); };
+  ut.onend = () => finish(started || Date.now() - t0 > 600);
+  ut.onerror = e => { if (e && (e.error === "interrupted" || e.error === "canceled")) return; finish(false); };
+  const watch = setTimeout(() => { if (started || over || run !== speechRun) return; try { speechSynthesis.cancel(); } catch (e) {} finish(false); }, 5000);
+  try { speechSynthesis.speak(ut); if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { finish(false); }
+}
+function voiceHelp(l) {
+  const ua = navigator.userAgent, name = { en: "English", fr: "French", es: "Spanish (Spain)", de: "German", it: "Italian" }[l];
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) return `On this iPhone or iPad: Settings › Accessibility › Spoken Content › Voices › ${name}, and download a voice (Enhanced or Premium sounds best).`;
+  if (/Macintosh/.test(ua)) return `On this Mac: System Settings › Accessibility › Spoken Content › System Voice › Manage Voices, and add a ${name} voice (Premium sounds best).`;
+  if (/Android/.test(ua)) return `On this Android device: Settings › search “Text-to-speech” › Speech Services by Google › Install voice data › ${name}.`;
+  if (/Windows/.test(ua)) return `On this Windows PC: Settings › Time & language › Speech › Add voices › ${name}. Or open the calendar in Microsoft Edge, which has natural voices built in.`;
+  return `Add a ${name} voice in your device's text-to-speech settings, or open the calendar in Chrome or Edge.`;
+}
+function voiceMissing(l) {
+  const n = $("voiceNote"); if (!n) return;
+  const nm = { en: "English", fr: "French", es: "Spanish", de: "German", it: "Italian" }[l];
+  n.textContent = `Tip: one ${nm} line was skipped because this device has no ${nm} voice installed. Everything else still works. ` + voiceHelp(l);
+  n.hidden = false;
+}
+function checkVoices() {
+  const n = $("voiceNote"); if (!n || !HAS_TTS) return;
+  n.hidden = true;
+  // the note now appears only after a line really couldn't be read (days without studio recordings)
+}
+if (HAS_TTS) { loadVoices(); try { speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
+function speak() {
+  unlockAudio();
+  const k0 = currentKey, age = AGE();
+  loadRec(k0, age).then(r => { if (currentKey === k0) { recNow = r; speakNow(); } });
+}
+function speakNow() {
+  try {
+    const info = BY[currentKey], a = info.ages[AGE()], l2 = L2(), u = ui(), box = $("greet");
+    const g = greetLines(currentKey), g0 = greetLines(currentKey, { noName: true });
+    const talk = () => { speaking = true; box.classList.add("talking"); }, quiet = () => { speaking = false; box.classList.remove("talking"); };
+    playLines([
+      { text: g[0], alt: g0[0], l: l2, pitch: 1.08, onstart: talk }, { text: g[1], alt: g0[1], l: "en", pitch: 1.08 },
+      { text: info.t[IDX[u]], l: u, onstart: quiet },
+      { text: a.us[0], l: "en" }, { text: a.us[IDX[l2]], l: l2 },   // the American fact, in English then the second language
+      { text: a[l2][0], l: l2 }, { text: a[l2][1], l: "en" },       // the second country's fact, in its language then English
+      { text: a.w[0] + ".", l: "en" }, { text: a.w[IDX[l2]], l: l2 }
+    ], quiet);
+  } catch (e) {}
+}
+$("readBtn").addEventListener("click", speak);
+
+/* ======================================================================
+   MASCOTS: one original character per second language, drawn in SVG.
+   Coco the rooster (French), Lola the lynx (Spanish), Fritzi the dachshund (German), Tito the wolf cub (Italian).
+   Each one wears a scarf in its flag colors, hops in, waves, blinks and talks.
+   ====================================================================== */
+const MASCOTS = {
+  fr: { name: "Coco", body: "#e8743b", belly: "#ffdcae", feet: "#f2b134", flag: [["#0055a4", "#fff", "#ef4135"], "v"] },
+  es: { name: "Lola", body: "#d9a066", belly: "#fff3df", feet: "#a8743c", flag: [["#c60b1e", "#ffc400", "#ffc400", "#c60b1e"], "h"] },
+  de: { name: "Fritzi", body: "#9a5b2e", belly: "#ecc196", feet: "#5e3517", flag: [["#000", "#dd0000", "#ffce00"], "h"] },
+  it: { name: "Tito", body: "#9aa3ad", belly: "#eef1f4", feet: "#5f6b78", flag: [["#009246", "#fff", "#ce2b37"], "v"] }
+};
+function mascotSVG(l) {
+  const m = MASCOTS[l], B = m.body, L = m.belly, D = m.feet, ink = "#2a1a14";
+  const [cols, dir] = m.flag, id = "scarf-" + l;
+  const stops = cols.map((c, i) => `<stop offset="${i / cols.length}" stop-color="${c}"/><stop offset="${(i + 1) / cols.length}" stop-color="${c}"/>`).join("");
+  const grad = `<linearGradient id="${id}" x1="0" y1="0" x2="${dir === "v" ? 1 : 0}" y2="${dir === "v" ? 0 : 1}">${stops}</linearGradient>`;
+  let back = "", ears = "", face = "", mouth = `<ellipse class="mouth" cx="60" cy="73" rx="5" ry="3.6" fill="#8a2a2a"/>`;
+  if (l === "fr") {
+    back = `<g fill="#1f6b5a"><ellipse cx="93" cy="92" rx="7" ry="20" transform="rotate(35 93 92)"/><ellipse cx="98" cy="100" rx="6" ry="17" transform="rotate(60 98 100)" fill="#2b5d9a"/><ellipse cx="88" cy="86" rx="6" ry="17" transform="rotate(15 88 86)" fill="#d63a43"/></g>`;
+    ears = `<g fill="#d63a43"><circle cx="48" cy="22" r="8"/><circle cx="60" cy="15" r="10"/><circle cx="72" cy="22" r="8"/></g>`;
+    face = `<path d="M50 60 L70 60 L60 68 Z" fill="#f2b134" stroke="#c98a1c" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="66" cy="77" rx="3.6" ry="6" fill="#d63a43"/>`;
+    mouth = `<path class="mouth" d="M53 66.5 L67 66.5 L60 72 Z" fill="#e0a020" stroke="#c98a1c" stroke-width="1" stroke-linejoin="round"/>`;
+  } else if (l === "es") {
+    back = `<ellipse cx="90" cy="112" rx="8" ry="6" fill="${B}"/><circle cx="96" cy="110" r="4" fill="${ink}"/>`;
+    ears = `<path d="M30 42 L38 10 L54 30 Z" fill="${B}"/><path d="M90 42 L82 10 L66 30 Z" fill="${B}"/><path d="M36 36 L39 18 L48 30 Z" fill="#f3b3b3"/><path d="M84 36 L81 18 L72 30 Z" fill="#f3b3b3"/>
+      <path d="M38 10 L36 0 M82 10 L84 0" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    face = `<path d="M29 58 L17 74 L34 70 Z M91 58 L103 74 L86 70 Z" fill="${B}"/><g fill="#a8743c"><circle cx="45" cy="35" r="2"/><circle cx="60" cy="31" r="2"/><circle cx="75" cy="35" r="2"/><circle cx="38" cy="68" r="1.8"/><circle cx="82" cy="68" r="1.8"/></g>
+      <ellipse cx="60" cy="69" rx="14" ry="10" fill="${L}"/><path d="M55 62 L65 62 L60 67 Z" fill="#e58a9a"/>
+      <path d="M46 68 L32 66 M46 71 L33 73 M74 68 L88 66 M74 71 L87 73" stroke="#7a5a3a" stroke-width="1" stroke-linecap="round"/>`;
+  } else if (l === "de") {
+    back = `<path d="M86 108 Q104 104 104 88" stroke="${B}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    face = `<ellipse cx="60" cy="69" rx="16" ry="11" fill="${L}"/><ellipse cx="60" cy="62" rx="6.5" ry="4.8" fill="${ink}"/><circle cx="58" cy="60.5" r="1.6" fill="#fff"/>`;
+    ears = "";
+  } else {
+    back = `<ellipse cx="96" cy="100" rx="10" ry="21" transform="rotate(40 96 100)" fill="${B}"/><ellipse cx="106" cy="90" rx="6" ry="8" transform="rotate(40 106 90)" fill="#fff"/>`;
+    ears = `<path d="M31 44 L34 10 L56 28 Z" fill="${B}"/><path d="M89 44 L86 10 L64 28 Z" fill="${B}"/><path d="M36 38 L37 20 L49 30 Z" fill="#f3b3b3"/><path d="M84 38 L83 20 L71 30 Z" fill="#f3b3b3"/>`;
+    face = `<path d="M60 24 L52 38 L68 38 Z" fill="${L}" opacity=".85"/><ellipse cx="60" cy="69" rx="14" ry="10" fill="${L}"/><ellipse cx="60" cy="62" rx="5.5" ry="4" fill="${ink}"/><circle cx="58.5" cy="61" r="1.3" fill="#fff"/>`;
+  }
+  const dogEars = l === "de" ? `<ellipse cx="30" cy="62" rx="10" ry="22" transform="rotate(14 30 62)" fill="${D}"/><ellipse cx="90" cy="62" rx="10" ry="22" transform="rotate(-14 90 62)" fill="${D}"/>` : "";
+  return `<svg viewBox="0 0 120 134" aria-hidden="true"><defs>${grad}</defs><g class="bob">
+    ${back}
+    <ellipse cx="47" cy="128" rx="10" ry="5" fill="${D}"/><ellipse cx="73" cy="128" rx="10" ry="5" fill="${D}"/>
+    <ellipse cx="60" cy="103" rx="31" ry="26" fill="${B}"/><ellipse cx="60" cy="108" rx="19" ry="17" fill="${L}"/>
+    <ellipse cx="32" cy="102" rx="7" ry="14" transform="rotate(18 32 102)" fill="${B}"/>
+    <g class="arm"><ellipse cx="90" cy="102" rx="7" ry="14" transform="rotate(-18 90 102)" fill="${B}"/></g>
+    ${ears}
+    <circle cx="60" cy="54" r="32" fill="${B}"/>
+    ${dogEars}
+    ${face}
+    <g class="eyes"><circle cx="47" cy="48" r="7.5" fill="#fff"/><circle cx="73" cy="48" r="7.5" fill="#fff"/><circle cx="48" cy="49" r="4.4" fill="${ink}"/><circle cx="74" cy="49" r="4.4" fill="${ink}"/><circle cx="49.6" cy="47.4" r="1.5" fill="#fff"/><circle cx="75.6" cy="47.4" r="1.5" fill="#fff"/></g>
+    <circle cx="38" cy="62" r="5" fill="#ff8fa3" opacity=".55"/><circle cx="82" cy="62" r="5" fill="#ff8fa3" opacity=".55"/>
+    ${mouth}
+    <rect x="33" y="80" width="54" height="10" rx="5" fill="url(#${id})" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+    <rect x="68" y="86" width="10" height="17" rx="3" fill="url(#${id})" stroke="rgba(0,0,0,.18)" stroke-width="1" transform="rotate(-8 73 86)"/>
+  </g></svg>`;
+}
+
+/* What the mascot says: hello, the child's name, and the date, in the second language and in English */
+function greetLines(k, o = {}) {
+  const date = new Date(YEAR, +k.slice(0, 2) - 1, +k.slice(3)), l2 = L2(), n = o.noName ? "" : NAME();
+  const t = new Date(), today = "today" in o ? o.today : t.getMonth() === date.getMonth() && t.getDate() === date.getDate();
+  const D = u => fmtDay(date, u, true);
+  const hi = {
+    en: n ? `Hello, ${n}!` : "Hello!", fr: n ? `Bonjour, ${n} !` : "Bonjour !", es: n ? `¡Hola, ${n}!` : "¡Hola!",
+    de: n ? `Hallo, ${n}!` : "Hallo!", it: n ? `Ciao, ${n}!` : "Ciao!"
+  };
+  const say = today ? {
+    en: `Today is ${D("en")}.`, fr: `Aujourd'hui, nous sommes le ${D("fr")}.`, es: `Hoy es ${D("es")}.`,
+    de: `Heute ist ${D("de").replace(", ", ", der ")}.`, it: `Oggi è ${D("it")}.`
+  } : {
+    en: `Let's open the door for ${D("en")}.`, fr: `Ouvrons la porte du ${D("fr")}.`, es: `Vamos a abrir la puertecita del ${D("es").replace(", ", " ")}.`,
+    de: `Wir öffnen das Türchen vom ${D("de").replace(", ", ", dem ")}.`, it: `Apriamo la porticina di ${D("it")}.`
+  };
+  return [hi[l2] + " " + say[l2], hi.en + " " + say.en];
+}
+let greetTimers = [];
+function stopGreet() {
+  greetTimers.forEach(clearTimeout); greetTimers = [];
+  $("greet").classList.remove("talking", "waving");
+}
+function greet(k, fresh) {
+  stopGreet();
+  const l2 = L2(), g = greetLines(k), box = $("greet");
+  $("mascot").innerHTML = mascotSVG(l2) + `<div class="mname">${MASCOTS[l2].name}</div>`;
+  $("greet2").lang = l2; $("greetEn").textContent = g[1];
+  $("sayBtn").hidden = false;
+  box.classList.remove("anim"); void box.offsetWidth;
+  if (reduce) { $("greet2").textContent = g[0]; $("greetEn").classList.add("show"); return; }
+  box.classList.add("anim");
+  $("greet2").textContent = ""; $("greetEn").classList.remove("show");
+  greetTimers.push(setTimeout(() => box.classList.add("waving"), 900));
+  greetTimers.push(setTimeout(() => box.classList.remove("waving"), 3200));
+  // type the greeting out letter by letter while the mascot's mouth moves
+  const chars = [...g[0]], start = 1100, step = 38;
+  greetTimers.push(setTimeout(() => box.classList.add("talking"), start));
+  chars.forEach((c, i) => greetTimers.push(setTimeout(() => { $("greet2").textContent += c; }, start + i * step)));
+  greetTimers.push(setTimeout(() => { if (!speaking) box.classList.remove("talking"); $("greetEn").classList.add("show"); }, start + chars.length * step + 100));
+  if (fresh) greetTimers.push(setTimeout(sayGreeting, 900));
+}
+function sayGreeting(fromClick) {
+  if (fromClick === true) unlockAudio();
+  const k0 = currentKey; if (!k0) return;
+  loadRec(k0, AGE()).then(r => { if (currentKey !== k0) return; recNow = r;
+  try {
+    const g = greetLines(k0), g0 = greetLines(k0, { noName: true }), l2 = L2(), box = $("greet");
+    const quiet = () => { speaking = false; box.classList.remove("talking"); };
+    playLines([{ text: g[0], alt: g0[0], l: l2, pitch: 1.08, onstart: () => { speaking = true; box.classList.add("talking"); } }, { text: g[1], alt: g0[1], l: "en", pitch: 1.08 }], quiet);
+  } catch (e) {} });
+}
+$("sayBtn").addEventListener("click", () => sayGreeting(true));
+
+
+/* Setup */
+for (let a = 1; a <= 10; a++) $("ageChips").insertAdjacentHTML("beforeend", `<label><input type="radio" name="age" value="${a}"><span>${a}</span></label>`);
+function showSetup() {
+  const f = $("setupForm");
+  $("nameIn").value = NAME();
+  f.querySelectorAll("input[name=age]").forEach(i => i.checked = cfg && +i.value === cfg.age);
+  f.querySelectorAll("input[name=l2]").forEach(i => i.checked = i.value === L2());
+  $("setupErr").textContent = ""; $("setup").hidden = false; fillVoicePickers();
+  setTimeout(() => $("nameIn").focus(), 50);
+}
+function readSetup() {
+  const f = $("setupForm"), name = clean($("nameIn").value), age = +(f.querySelector("input[name=age]:checked") || {}).value || 0;
+  const l2 = (f.querySelector("input[name=l2]:checked") || {}).value || "fr";
+  if (!name) { $("setupErr").textContent = "Please type the child's name."; $("nameIn").focus(); return null; }
+  if (!age) { $("setupErr").textContent = "Please pick an age."; return null; }
+  return { name, age, l2 };
+}
+const SAMPLE = { en: "Hello! Let's open today's door together.", fr: "Bonjour ! Ouvrons ensemble la porte du jour.", es: "¡Hola! Vamos a abrir juntos la puertecita de hoy.", de: "Hallo! Lass uns zusammen das Türchen von heute öffnen.", it: "Ciao! Apriamo insieme la porticina di oggi." };
+function setupL2() { return ($("setupForm").querySelector("input[name=l2]:checked") || {}).value || L2(); }
+function fillVoicePickers() {
+  if (!$("voiceSet")) return;
+  $("voiceSet").hidden = !HAS_TTS;
+  [["voiceEn", "en"], ["voice2", setupL2()]].forEach(([id, l]) => {
+    const sel = $(id), mine = VOICES.filter(v => voiceLang(v).startsWith(l)).sort((a, b) => voiceScore(b, l) - voiceScore(a, l));
+    const best = mine[0], chosen = store.get(voicePrefKey(l), "");
+    sel.innerHTML = ""; sel.dataset.l = l;
+    const auto = document.createElement("option"); auto.value = ""; auto.textContent = best ? "Auto: " + best.name.replace(/\s+-\s+.*$/, "").replace(/\s*\(.*\)\s*$/, "").replace(/^Microsoft /, "") : "Device default";
+    sel.append(auto);
+    mine.forEach(v => { const o = document.createElement("option"); o.value = v.voiceURI; o.textContent = (voiceScore(v, l) >= 80 ? "★ " : "") + v.name + " · " + v.lang; sel.append(o); });
+    sel.value = mine.some(v => v.voiceURI === chosen) ? chosen : "";
+  });
+  $("voice2Label").textContent = LANG_NAME[setupL2()];
+}
+["voiceEn", "voice2"].forEach(id => $(id).addEventListener("change", e => { store.set(voicePrefKey(e.target.dataset.l), e.target.value); }));
+document.querySelectorAll("#voiceSet .try").forEach(b => b.addEventListener("click", () => {
+  try { const l = b.dataset.l === "en" ? "en" : setupL2(), sel = $(l === "en" ? "voiceEn" : "voice2");
+    store.set(voicePrefKey(l), sel.value); playLines([{ text: SAMPLE[l], l, pitch: 1.08 }]); } catch (e) {}
+}));
+$("setupForm").querySelectorAll("input[name=l2]").forEach(i => i.addEventListener("change", fillVoicePickers));
+$("setupForm").addEventListener("submit", e => {
+  e.preventDefault(); const c = readSetup(); if (!c) return;
+  cfg = c; store.set("bdc-cfg", cfg);
+  if (HASH.get("name")) history.replaceState(null, "", location.pathname + location.search + (preview ? "#preview" : ""));
+  opened = new Set(store.get(openedKey(), []));
+  $("setup").hidden = true; render(); burst(innerWidth / 2, innerHeight / 3, 70);
+});
+$("setup").addEventListener("click", e => { if (e.target.id === "setup" && cfg) $("setup").hidden = true; });
+$("gearBtn").addEventListener("click", showSetup);
+const shareUrl = c => (ART_URL.startsWith("http") ? ART_URL : location.href.split("#")[0]) + "#" + new URLSearchParams({ name: c.name, age: c.age, lang: c.l2 });
+$("shareBtn").addEventListener("click", async () => {
+  const c = readSetup(); if (!c) return;
+  const url = shareUrl(c);
+  try { await navigator.clipboard.writeText(url); $("setupErr").textContent = "Link copied. Anyone who opens it gets this calendar."; }
+  catch (e) { $("setupErr").textContent = url; }
+});
+
+/* Daily reminder: a Google Calendar link for an 8 AM event every day */
+function fillRemind(t) {
+  $("remindBtn").textContent = t.remind; $("remindLead").textContent = t.remindLead;
+  const g = $("gcalLink"); g.textContent = t.gcal;
+  const d = new Date(), p = n => String(n).padStart(2, "0"), ymd = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  g.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+    action: "TEMPLATE", text: t.evTitle(NAME()), details: t.evBody(NAME()) + "\n" + shareUrl(cfg || { name: "", age: 1, l2: "fr" }),
+    dates: `${ymd}T080000/${ymd}T081500`, recur: "RRULE:FREQ=DAILY"
+  });
+}
+$("remindBtn").addEventListener("click", () => { const p = $("remindPanel"); p.hidden = !p.hidden; $("remindBtn").setAttribute("aria-expanded", String(!p.hidden)); });
+
+/* ======================================================================
+   Moving pictures: the falling things in the background, the little scene on each card,
+   and the burst of confetti when a door opens.
+   ====================================================================== */
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const rnd = i => { const x = Math.sin(i * 12.9898 + 4.1414) * 43758.5453; return x - Math.floor(x); };
+const FALL = { autumn: ["🍂", "🍁", "🍂"], winter: ["❄️", "❄️", "✨"], spring: ["🌸", "🌸", "🍃"], summer: ["✨", "🫧", "✨"] };
+const sky = $("sky"), sc = sky.getContext("2d");
+function sizeSky() { const r = devicePixelRatio || 1; sky.width = innerWidth * r; sky.height = innerHeight * r; sc.setTransform(r, 0, 0, r, 0, 0); }
+function drawSky(ts) {
+  const t = ts / 1000, W = innerWidth, H = innerHeight, list = FALL[SEASON(viewM)];
+  sc.clearRect(0, 0, W, H);
+  const n = Math.min(26, Math.round(W / 45));
+  sc.textAlign = "center"; sc.textBaseline = "middle";
+  for (let i = 0; i < n; i++) {
+    const p = (rnd(i) + t * (.02 + rnd(i + 3) * .03)) % 1, s = 14 + rnd(i + 5) * 14;
+    sc.save(); sc.globalAlpha = .35; sc.translate(rnd(i + 9) * W + Math.sin(t + i) * 30, -30 + p * (H + 60)); sc.rotate(Math.sin(t * 1.3 + i));
+    sc.font = `${s}px ${EMOJI_FONT}`; sc.fillText(list[i % list.length], 0, 0); sc.restore();
+  }
+  if (!reduce) requestAnimationFrame(drawSky);
+}
+
+const stage = $("stage"), cx = stage.getContext("2d");
+let stageRAF = 0, SW = 320, SH = 180;
+const BG = { autumn: ["#f6b26b", "#c4552b"], winter: ["#9fd0f3", "#e9f6ff"], spring: ["#bfe6c4", "#fbe3ec"], summer: ["#7fd0f0", "#fff1c4"] };
+function startStage(k) {
+  stopStage();
+  const r = devicePixelRatio || 1;
+  SW = stage.offsetWidth || 320; SH = stage.offsetHeight || 180; // layout size, so the fly-in scale does not shrink the canvas stage.width = SW * r; stage.height = SH * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  const info = BY[k], season = info.season || SEASON(+k.slice(0, 2) - 1), t0 = performance.now();
+  const frame = now => {
+    const t = (now - t0) / 1000;
+    const g = cx.createLinearGradient(0, 0, 0, SH); g.addColorStop(0, BG[season][0]); g.addColorStop(1, BG[season][1]);
+    cx.fillStyle = g; cx.fillRect(0, 0, SW, SH);
+    cx.fillStyle = "rgba(255,255,255,.35)"; cx.beginPath(); cx.ellipse(SW / 2, SH * 1.05, SW * .7, SH * .3, 0, 0, 6.283); cx.fill();
+    cx.textAlign = "center"; cx.textBaseline = "middle";
+    const list = FALL[season];
+    for (let i = 0; i < 16; i++) {
+      const p = (rnd(i) + t * (.08 + rnd(i + 2) * .1)) % 1;
+      cx.save(); cx.translate(rnd(i + 7) * SW + Math.sin(t * 1.5 + i) * 12, -20 + p * (SH + 40)); cx.rotate(Math.sin(t * 2 + i) * .6);
+      cx.font = `${SH * (.08 + rnd(i) * .06)}px ${EMOJI_FONT}`; cx.fillText(list[i % list.length], 0, 0); cx.restore();
+    }
+    const bob = Math.sin(t * 2.4) * SH * .04, pop = t < .5 ? 1 - Math.pow(1 - t / .5, 3) * .6 : 1;
+    cx.save(); cx.translate(SW / 2, SH * .55 + bob); cx.scale(pop, pop); cx.rotate(Math.sin(t * 1.7) * .08);
+    cx.font = `${SH * .48}px ${EMOJI_FONT}`; cx.fillText(info.pic, 0, 0); cx.restore();
+    // two little flags waving in the corners
+    drawFlag(SW * .12, SH * .22, SH * .2, "us", t); drawFlag(SW * .88, SH * .22, SH * .2, L2(), t + 1);
+    if (!reduce) stageRAF = requestAnimationFrame(frame);
+  };
+  stageRAF = requestAnimationFrame(frame);
+}
+function stopStage() { cancelAnimationFrame(stageRAF); stageRAF = 0; }
+function flagSegs(c, fx) {
+  if (c === "fr" || c === "it") { const k = c === "fr" ? ["#0055a4", "#fff", "#ef4135"] : ["#009246", "#fff", "#ce2b37"]; return [[k[Math.min(2, Math.floor(fx * 3))], 0, 1]]; }
+  if (c === "de") return [["#000", 0, 1 / 3], ["#dd0000", 1 / 3, 2 / 3], ["#ffce00", 2 / 3, 1]];
+  if (c === "es") return [["#c60b1e", 0, .25], ["#ffc400", .25, .75], ["#c60b1e", .75, 1]];
+  const s = []; for (let i = 0; i < 7; i++) s.push([i % 2 ? "#fff" : "#b22234", i / 7, (i + 1) / 7]);
+  if (fx < .42) s.push(["#3c3b6e", 0, 4 / 7]);
+  return s;
+}
+function drawFlag(x, y, h, c, t) {
+  const w = h * 1.5, strips = 12;
+  cx.save(); cx.translate(x - w / 2, y - h / 2);
+  cx.fillStyle = "#6b4a2a"; cx.fillRect(-3, -2, 3, h * 1.9);
+  for (let i = 0; i < strips; i++) {
+    const sx = w * i / strips, wv = Math.sin(t * 4 - i * .6) * h * .07 * (i / strips);
+    flagSegs(c, (i + .5) / strips).forEach(([col, a, b]) => { cx.fillStyle = col; cx.fillRect(sx, a * h + wv, w / strips + .6, (b - a) * h + .3); });
+  }
+  cx.restore();
+}
+
+const bc = $("burst"), bx = bc.getContext("2d"); let parts = [], burstRAF = 0;
+function burst(x, y, n) {
+  if (reduce) return;
+  const r = devicePixelRatio || 1; bc.width = innerWidth * r; bc.height = innerHeight * r; bx.setTransform(r, 0, 0, r, 0, 0);
+  const cols = ["#f3c552", "#e0662b", "#d63a43", "#5fe08f", "#5fb8ff", "#ffffff"];
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 3 + Math.random() * 7; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, c: cols[i % cols.length], life: 60 + Math.random() * 40, s: 3 + Math.random() * 4, star: i % 4 === 0, rot: Math.random() * 6 }); }
+  if (!burstRAF) burstRAF = requestAnimationFrame(stepBurst);
+}
+function stepBurst() {
+  bx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += .25; p.vx *= .98; p.rot += .15; bx.globalAlpha = Math.min(1, p.life / 30); bx.fillStyle = p.c;
+    if (!p.star) { bx.fillRect(p.x, p.y, p.s, p.s * .6); return; }
+    const R = p.s * 1.6; bx.beginPath();
+    for (let j = 0; j < 10; j++) { const rr = j % 2 ? R * .45 : R, an = p.rot + j * Math.PI / 5; bx.lineTo(p.x + Math.cos(an) * rr, p.y + Math.sin(an) * rr); }
+    bx.closePath(); bx.fill();
+  });
+  burstRAF = parts.length ? requestAnimationFrame(stepBurst) : 0;
+}
+
+addEventListener("resize", () => { buildBunting(); sizeSky(); });
+buildBunting(); sizeSky(); requestAnimationFrame(drawSky);
+render();
+</script>
+<script>/* Selling layer for the Two-Country Calendar.
+   Each month's days (and its studio audio) are encrypted. An unlock code from the buyer's PDF opens them:
+   a monthly code opens one month, a year-pass code opens every month of that year as it is added.
+   Codes and progress stay on this device. Nothing is sent anywhere except requests for this site's own files. */
+(() => {
+const SELL = {"shop": "", "month": "", "year": ""};
+const enc = new TextEncoder(), dec = new TextDecoder();
+const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const $ = id => document.getElementById(id);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const edName = ed => MONTHS[+ed.slice(5, 7) - 1] + " " + ed.slice(0, 4);
+
+let KEYS;
+const keysFile = () => KEYS || (KEYS = fetch("keys.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("keys"); return r.json(); }));
+const codeId = async c => hex(await crypto.subtle.digest("SHA-256", enc.encode("id:" + c))).slice(0, 16);
+async function kek(c, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(c), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+const aes = (key, iv, ct) => crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+async function openBin(key, url) {
+  const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url);
+  const b = new Uint8Array(await r.arrayBuffer());
+  return JSON.parse(dec.decode(await aes(key, b.slice(0, 12), b.slice(12))));
+}
+
+/* Which editions (YYYY-MM) and year passes do these codes open? */
+async function unlock(codes) {
+  const all = await keysFile(), out = { eds: {}, years: [], good: [] };
+  for (const c of codes) {
+    const id = await codeId(c), mine = all.filter(e => e.id === id);
+    if (!mine.length) continue;
+    out.good.push(c);
+    const k = await kek(c, unb64(mine[0].s));
+    for (const e of mine) {
+      try {
+        const raw = await aes(k, unb64(e.iv), unb64(e.ct));
+        if (e.e.length === 4) out.years.push(e.e);
+        else out.eds[e.e] = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+      } catch (err) {}
+    }
+  }
+  return out;
+}
+
+/* Lock screen */
+function showLock(msg, lead) {
+  $("lock").hidden = false;
+  if (lead) $("lockLead").textContent = lead;
+  $("lockErr").textContent = msg || "";
+  setTimeout(() => $("codeIn").focus(), 50);
+}
+$("lockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = norm($("codeIn").value); if (!c) { $("lockErr").textContent = "Please type the code from your PDF."; return; }
+  $("lockErr").textContent = "Checking…";
+  try {
+    const u = await unlock([c]);
+    if (!u.good.length) { $("lockErr").textContent = "That code doesn't match. Check the letters in your PDF and try again."; return; }
+    const codes = LS.get("bdc-codes", []); if (!codes.includes(c)) codes.push(c); LS.set("bdc-codes", codes);
+    location.reload();
+  } catch (err) { $("lockErr").textContent = "Couldn't reach the calendar. Check the internet connection and try again."; }
+});
+if (SELL.shop) { $("lockShop").href = SELL.shop; $("lockShop").hidden = false; }
+
+/* Studio audio for a day: audio/EDITION/MM-DD-AGE.bin, encrypted with that month's key. */
+const ED_FOR_MONTH = {};
+const AUD = {};
+window.sellAudio = id => AUD[id] || (AUD[id] = (async () => {
+  const ed = ED_FOR_MONTH[id.slice(0, 2)]; if (!ed) return {};
+  try { return await openBin(ed.key, `audio/${ed.ed}/${id}.bin`); } catch (e) { return {}; }
+})());
+
+async function boot() {
+  if (!(window.crypto && crypto.subtle)) { showLock("This browser is too old to open the calendar. Please update it, or try Safari or Chrome."); return; }
+  const codes = LS.get("bdc-codes", []);
+  // A link from the buyer's PDF carries the code: #unlock=CODE
+  const h = new URLSearchParams(location.hash.slice(1)), hc = norm(h.get("unlock"));
+  if (hc) {
+    h.delete("unlock"); history.replaceState(null, "", location.pathname + location.search + (h.toString() ? "#" + h : ""));
+    try { if ((await unlock([hc])).good.length && !codes.includes(hc)) { codes.push(hc); LS.set("bdc-codes", codes); } } catch (e) {}
+  }
+  if (!codes.length) { showLock(hc ? "That link's code doesn't match. Type the code from your PDF." : ""); return; }
+  let u;
+  try { u = await unlock(codes); } catch (e) { showLock("Couldn't reach the calendar. Check the internet connection, then reload the page."); return; }
+  if (u.good.length !== codes.length) LS.set("bdc-codes", u.good);
+  const eds = Object.keys(u.eds).sort();
+  if (!eds.length) {
+    if (u.years.length) showLock("", `Your ${u.years[0]} year pass is saved on this device. Its first month opens here as soon as it's ready.`);
+    else showLock();
+    return;
+  }
+  // Newest edition wins for each month (MM), so a December from a later year replaces an older one.
+  for (const ed of eds) ED_FOR_MONTH[ed.slice(5, 7)] = { ed, key: u.eds[ed] };
+  const days = [];
+  for (const { ed, key } of Object.values(ED_FOR_MONTH)) {
+    try { days.push(...await openBin(key, `months/${ed}.bin`)); } catch (e) {}
+  }
+  days.sort((a, b) => a.date < b.date ? -1 : 1);
+  window.__DAYS = days;
+  const s = document.createElement("script"); s.textContent = $("appCode").textContent; document.body.append(s);
+  afterApp(eds, u.years);
+}
+
+/* Extras once the calendar is running */
+function afterApp(eds, years) {
+  document.documentElement.classList.add("ready");
+  // New month banner (year pass) and "get next month" button (monthly buyers)
+  const seen = LS.get("bdc-seen-eds", null), fresh = seen ? eds.filter(e => !seen.includes(e)) : [];
+  LS.set("bdc-seen-eds", eds);
+  const bar = $("sellBar"), now = new Date();
+  const curEd = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  const last = eds[eds.length - 1];
+  const hasYear = years.includes(String(now.getFullYear())) || years.includes(String(now.getFullYear() + (now.getMonth() === 11 ? 1 : 0)));
+  const parts = [];
+  if (fresh.length) parts.push(`<p class="newmonth">🎉 New doors are here: ${fresh.map(edName).join(", ")}!</p>`);
+  const nearEnd = last < curEd || (last === curEd && now.getDate() >= 20);
+  const buyUrl = SELL.month || SELL.shop;
+  if (!hasYear && nearEnd && buyUrl) {
+    const [y, m] = last.split("-").map(Number), next = (m === 12 ? (y + 1) + "-01" : y + "-" + String(m + 1).padStart(2, "0"));
+    parts.push(`<a class="nextmonth" href="${buyUrl}" target="_blank" rel="noopener">🗓️ Get ${MONTHS[+next.slice(5) - 1]}'s calendar</a>`);
+    if (SELL.year) parts.push(`<a class="yearlink" href="${SELL.year}" target="_blank" rel="noopener">or get the whole year and save</a>`);
+  }
+  bar.innerHTML = parts.join(""); bar.hidden = !parts.length;
+
+  // Parent links in the settings panel
+  if (SELL.shop) { $("feedbackLink").href = SELL.shop; $("feedbackLink").hidden = false; $("reviewLink").hidden = false; }
+  $("addCodeBtn").addEventListener("click", () => { $("setup").hidden = true; showLock("", "Enter another unlock code (for example, next month's)."); });
+
+  // Reminders for the phone's own calendar (.ics), made on this device
+  const fillIcs = () => {
+    const t = UI[ui()], p = n => String(n).padStart(2, "0"), d = new Date();
+    const ymd = (x) => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}`;
+    const first = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    const esc = s => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+    const url = location.href.split("#")[0];
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const ev = (uid, start, rule, title, body) => ["BEGIN:VEVENT", `UID:${uid}-${ymd(d)}@two-country-calendar`, `DTSTAMP:${stamp}`,
+      `DTSTART:${start}T080000`, `DTEND:${start}T081500`, `RRULE:${rule}`, `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(body + "\n" + url)}`, `URL:${url}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", `DESCRIPTION:${esc(title)}`, "END:VALARM", "END:VEVENT"];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Two-Country Calendar//EN", "CALSCALE:GREGORIAN",
+      ...ev("daily", ymd(d), "FREQ=DAILY", t.evTitle(NAME()), t.evBody(NAME())),
+      ...ev("month", ymd(first), "FREQ=MONTHLY;BYMONTHDAY=1", "🎉 New month of doors in the Two-Country Calendar",
+        hasYear ? "A new month of doors opens today with your year pass." : "A new month starts today. Get the new month's code from our Etsy shop if you haven't yet."),
+      "END:VCALENDAR"];
+    $("icsLink").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
+  };
+  const baseRender = render;
+  render = function () { baseRender(); try { fillIcs(); } catch (e) {} };
+  render();
+}
+
+boot();
+})();
+</script>

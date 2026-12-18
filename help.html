@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Help &amp; privacy · Two-Country Calendar</title>
+<style>
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Baloo2-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Baloo2-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Baloo2-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Baloo2-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/Fredoka-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/Nunito-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/Nunito-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body { margin: 0; font: 17px/1.55 "Nunito", system-ui, sans-serif; color: #2a1a14; background: #fff6e5; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font: 600 2.1rem/1.1 "Fredoka", "Baloo 2", system-ui, sans-serif; color: #b5262f; margin: 8px 0 4px; }
+h2 { font: 800 1.25rem "Baloo 2", system-ui, sans-serif; margin: 28px 0 6px; color: #6b2a12; }
+p, li { margin: 6px 0; }
+a { color: #b5262f; font-weight: 700; }
+.back { display: inline-block; margin-bottom: 10px; }
+.box { background: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: 0 0 0 3px #f3c552; }
+small { color: #5a5050; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">‹ Back to the calendar</a>
+<h1>Help &amp; privacy</h1>
+<p>The Two-Country Calendar gives your child one door to open each day, with a fun fact about America, a fact about France, Spain, Germany or Italy, and a word of the day in both languages. Every age from 1 to 10 has its own facts, written for that age.</p>
+
+<h2>Unlocking the calendar</h2>
+<p>Type the unlock code from your PDF when the calendar asks for it. Capital letters and dashes don't matter. The code is saved on this device, so you only type it once per device.</p>
+<ul>
+<li><b>Monthly edition:</b> the code opens that month. To add the next month, buy its edition and tap the gear ⚙️, then “Enter another unlock code”.</li>
+<li><b>Year pass:</b> one code opens every month of that year. Each new month appears by itself before the 1st, with a “new doors are here” banner.</li>
+</ul>
+<p>Using another device? Open the same link there and type the same code.</p>
+
+<h2>Put it on the Home Screen</h2>
+<p><b>iPad or iPhone:</b> open the calendar in Safari, tap the Share button, then “Add to Home Screen”. <b>Android:</b> in Chrome, tap ⋮, then “Add to Home screen”.</p>
+
+<h2>Daily reminders</h2>
+<p>Tap “📅 Add a daily reminder” under the title. “Add to iPhone, iPad or Mac calendar” adds two reminders to your own calendar app: an 8 AM “open today's door” every day, and a note on the 1st of each month. You can change or delete them in your calendar app at any time.</p>
+
+<h2 id="skylight">Show it on a Skylight or other wall calendar</h2>
+<p>A Skylight (or any family calendar screen) can show the daily “open today's door” reminder and the new-month note. The calendar itself still opens on an iPad, phone or computer.</p>
+<ol>
+<li>In the Skylight app, tap the menu in the upper right, then <b>Synced Calendars</b> › <b>Sync new calendar</b> › <b>Calendar URL</b>.</li>
+<li>Paste this link and tap <b>Done</b>: <b>https://YOUR-SITE/reminders.ics</b></li>
+</ol>
+<p>The same link works in Google Calendar (“Other calendars” › “From URL”), Outlook and the iPhone Calendar app (Settings › Calendar › Accounts › Add Subscribed Calendar). Already added the reminders to an iCloud or Google calendar that syncs to your Skylight? Then they show up there by themselves.</p>
+
+<h2>Read aloud</h2>
+<p>Tap “Read aloud” on a day's card to hear the facts in English and the second language. If a voice sounds robotic, the gear ⚙️ lets you pick a better voice on your device.</p>
+
+<h2>Privacy</h2>
+<div class="box">
+<p><b>We collect nothing.</b> There are no accounts, ads, trackers or analytics.</p>
+<p>Your child's name, age, chosen language, opened doors and your unlock code are saved only in this browser on this device. They are never sent to us or anyone else. The page loads only its own files (pictures, fonts, sounds) from this website.</p>
+<p>The only outside links are ones a grown-up taps on purpose: Google Calendar (if you choose it for reminders) and our Etsy shop.</p>
+<p>To erase everything, clear this website's data in your browser settings.</p>
+</div>
+
+<h2>How it was made</h2>
+<p>The facts, translations and mascot drawings were created with the help of AI (Claude by Anthropic) and reviewed by us. The read-aloud recordings use AI voices (Google Cloud Text-to-Speech). If you spot a mistake, please tell us and we'll fix it.</p>
+
+<h2>Questions or feedback</h2>
+<p>We'd love to hear what your child enjoys and what we could make better. Message us through our <a href="#" target="_blank" rel="noopener">Etsy shop</a> (tap “Message”). If you're enjoying the calendar, a review on Etsy helps other families find it.</p>
+
+<p><small>© Two-Country Calendar. For personal and family use. Please don't share your unlock code or the calendar outside your household. Fonts: Fredoka, Baloo 2 and Nunito, used under the SIL Open Font License.</small></p>
+</main>
+</body>
+</html>
