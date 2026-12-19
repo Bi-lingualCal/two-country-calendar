@@ -357,7 +357,7 @@ html:not(.ready) .wrap { visibility: hidden; }
     <div class="dow" id="dow" aria-hidden="true"></div>
     <div class="grid" id="grid"></div>
   </div>
-  <footer><div id="foot"></div><div class="madein"><a href="help.html">Help &amp; privacy</a> · © Two-Country Calendar</div></footer>
+  <footer><div id="foot"></div><div class="madein"><a href="help.html">Help &amp; privacy</a> · © BilingualCalendar</div></footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1086,7 +1086,7 @@ render();
    a monthly code opens one month, a year-pass code opens every month of that year as it is added.
    Codes and progress stay on this device. Nothing is sent anywhere except requests for this site's own files. */
 (() => {
-const SELL = {"shop": "", "month": "", "year": ""};
+const SELL = {"shop": "https://www.etsy.com/shop/BilingualCalendar", "month": "", "year": ""};
 const enc = new TextEncoder(), dec = new TextDecoder();
 const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
