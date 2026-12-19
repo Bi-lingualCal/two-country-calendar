@@ -1239,6 +1239,7 @@ function afterApp(eds, years) {
   render();
 }
 
+addEventListener("hashchange", () => { if (/unlock=/.test(location.hash)) location.reload(); });
 boot();
 })();
 </script>
