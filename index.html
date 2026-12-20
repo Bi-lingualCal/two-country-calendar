@@ -509,11 +509,11 @@ const key = (m, d) => String(m + 1).padStart(2, "0") + "-" + String(d).padStart(
 const now0 = new Date();
 const YEAR = now0.getFullYear();
 let viewM = now0.getMonth();
-const monthsWithContent = () => [...new Set(DAYS.map(d => +d.date.slice(0, 2) - 1).concat(now0.getMonth() < 11 ? [now0.getMonth(), now0.getMonth() + 1] : [now0.getMonth()]))].sort((a, b) => a - b);
+const monthsWithContent = () => [...new Set(DAYS.map(d => +d.date.slice(0, 2) - 1).concat(now0.getMonth() < 11 ? [now0.getMonth(), now0.getMonth() + 1] : [now0.getMonth()]))].sort((a, b) => (YR(a) * 12 + a) - (YR(b) * 12 + b));
 const isOpenable = (m, d) => {
   if (preview) return true;
   const t = new Date(); t.setHours(0, 0, 0, 0);
-  return new Date(YEAR, m, d) <= t;
+  return new Date(YR(m), m, d) <= t;
 };
 const openedKey = () => `bdc-opened-${YEAR}-${NAME().toLowerCase()}-${AGE()}-${L2()}`;
 let opened = new Set(store.get(openedKey(), []));
@@ -533,19 +533,19 @@ function buildBoard() {
   const u = ui(), t = UI[u], season = SEASON(viewM);
   document.documentElement.dataset.season = season;
   $("cornerL").textContent = CORNERS[season][0]; $("cornerR").textContent = CORNERS[season][1];
-  const first = new Date(YEAR, viewM, 1);
+  const first = new Date(YR(viewM), viewM, 1);
   $("monthName").innerHTML = "";
   $("monthName").append(first.toLocaleDateString(LOCALE[u], { month: "long", year: "numeric" }));
   const s = document.createElement("span"); s.className = "season"; s.textContent = t.season[season]; $("monthName").append(s);
   const months = monthsWithContent();
-  $("prevM").disabled = viewM <= months[0]; $("nextM").disabled = viewM >= months[months.length - 1];
+  const mi = months.indexOf(viewM); $("prevM").disabled = mi <= 0; $("nextM").disabled = mi >= months.length - 1;
   $("prevM").setAttribute("aria-label", t.prev); $("nextM").setAttribute("aria-label", t.next);
   // weekday headers, Sunday first like American calendars
   $("dow").innerHTML = "";
   for (let i = 0; i < 7; i++) { const sp = document.createElement("span"); sp.textContent = new Date(2023, 0, 1 + i).toLocaleDateString(LOCALE[u], { weekday: "short" }).replace(".", ""); $("dow").append(sp); }
   const grid = $("grid"); grid.innerHTML = "";
   for (let i = 0; i < first.getDay(); i++) grid.insertAdjacentHTML("beforeend", '<div class="slot blank"></div>');
-  const n = new Date(YEAR, viewM + 1, 0).getDate(), todayD = new Date();
+  const n = new Date(YR(viewM), viewM + 1, 0).getDate(), todayD = new Date();
   for (let d = 1; d <= n; d++) {
     const k = key(viewM, d), info = BY[k], slot = document.createElement("div");
     slot.dataset.day = d;
@@ -554,7 +554,7 @@ function buildBoard() {
     const ok = isOpenable(viewM, d), isToday = todayD.getMonth() === viewM && todayD.getDate() === d;
     const w = (d + Math.floor((d + first.getDay() - 1) / 7)) % 4;
     slot.innerHTML = `<button class="peek" type="button" tabindex="-1" aria-hidden="true">${info.pic}<span class="chk">✅</span></button>
-      <button class="door w${w}${ok ? "" : " locked"}${isToday && !opened.has(k) ? " today" : ""}" type="button" aria-label="${ok ? fmtDay(new Date(YEAR, viewM, d), u) : t.locked(fmtDay(new Date(YEAR, viewM, d), u))}"><span class="num">${d}</span>${ok ? "" : '<span class="lock" aria-hidden="true">🔒</span>'}</button>`;
+      <button class="door w${w}${ok ? "" : " locked"}${isToday && !opened.has(k) ? " today" : ""}" type="button" aria-label="${ok ? fmtDay(new Date(YR(viewM), viewM, d), u) : t.locked(fmtDay(new Date(YR(viewM), viewM, d), u))}"><span class="num">${d}</span>${ok ? "" : '<span class="lock" aria-hidden="true">🔒</span>'}</button>`;
     if (opened.has(k) && ok) slot.classList.add("opened");
     slot.querySelector(".door").addEventListener("click", () => openDoor(k, viewM, d, slot));
     slot.querySelector(".peek").addEventListener("click", () => showCard(k));
@@ -590,7 +590,7 @@ function toast(msg) { const e = $("toast"); e.textContent = msg; e.classList.add
 function openDoor(k, m, d, slot) {
   unlockAudio();
   const door = slot.querySelector(".door");
-  if (!isOpenable(m, d)) { door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake"); toast(UI[ui()].locked(fmtDay(new Date(YEAR, m, d), ui()))); return; }
+  if (!isOpenable(m, d)) { door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake"); toast(UI[ui()].locked(fmtDay(new Date(YR(m), m, d), ui()))); return; }
   if (!opened.has(k)) { opened.add(k); store.set(openedKey(), [...opened]); }
   door.classList.remove("today"); slot.classList.add("unwrapping");
   const r = slot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -603,7 +603,7 @@ function openDoor(k, m, d, slot) {
 let currentKey = null;
 function fillCard(k) {
   const info = BY[k], a = info.ages[AGE()] || info.ages[Object.keys(info.ages)[0]], u = ui(), t = UI[u], l2 = L2();
-  const date = new Date(YEAR, +k.slice(0, 2) - 1, +k.slice(3));
+  const date = new Date(YR(+k.slice(0, 2) - 1), +k.slice(0, 2) - 1, +k.slice(3));
   document.querySelector(".card").classList.toggle("older", AGE() >= 5);
   $("cardDay").textContent = fmtDay(date, u, true);
   $("cardTitle").textContent = info.t[IDX[u]];
@@ -864,7 +864,7 @@ function mascotSVG(l) {
 
 /* What the mascot says: hello, the child's name, and the date, in the second language and in English */
 function greetLines(k, o = {}) {
-  const date = new Date(YEAR, +k.slice(0, 2) - 1, +k.slice(3)), l2 = L2(), n = o.noName ? "" : NAME();
+  const date = new Date(YR(+k.slice(0, 2) - 1), +k.slice(0, 2) - 1, +k.slice(3)), l2 = L2(), n = o.noName ? "" : NAME();
   const t = new Date(), today = "today" in o ? o.today : t.getMonth() === date.getMonth() && t.getDate() === date.getDate();
   const D = u => fmtDay(date, u, true);
   const hi = {
@@ -1154,6 +1154,11 @@ if (SELL.shop) { $("lockShop").href = SELL.shop; $("lockShop").hidden = false; }
 
 /* Studio audio for a day: audio/EDITION/MM-DD-AGE.bin, encrypted with that month's key. */
 const ED_FOR_MONTH = {};
+/* Year a month index (0-11) belongs to: its edition's year, else this year (or next year for months still ahead). */
+window.YR = m => {
+  const mm = ((m % 12) + 12) % 12, ed = ED_FOR_MONTH[String(mm + 1).padStart(2, "0")], now = new Date();
+  return ed ? +ed.ed.slice(0, 4) : now.getFullYear() + (mm < now.getMonth() ? 1 : 0);
+};
 const AUD = {};
 window.sellAudio = id => AUD[id] || (AUD[id] = (async () => {
   const ed = ED_FOR_MONTH[id.slice(0, 2)]; if (!ed) return {};
@@ -1234,6 +1239,12 @@ function afterApp(eds, years) {
       "END:VCALENDAR"];
     $("icsLink").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
   };
+  // Nothing to open this month yet (e.g. a January edition opened in December)? Show the nearest month that has doors.
+  if (!DAYS.some(d => +d.date.slice(0, 2) - 1 === viewM)) {
+    const ms = [...new Set(DAYS.map(d => +d.date.slice(0, 2) - 1))].sort((a, b) => (YR(a) * 12 + a) - (YR(b) * 12 + b));
+    const nowAbs = now.getFullYear() * 12 + now.getMonth();
+    viewM = ms.find(m => YR(m) * 12 + m > nowAbs) ?? ms[ms.length - 1];
+  }
   const baseRender = render;
   render = function () { baseRender(); try { fillIcs(); } catch (e) {} };
   render();
