@@ -731,7 +731,7 @@ function playLines(lines, done) {
   lines.forEach(ln => {
     const clip = recNow[ln.l + "|" + ln.text], alt = ln.alt ? recNow[ln.l + "|" + ln.alt] : null;
     if (clip) items.push({ ...ln, clip, first: true });
-    else if (alt && (!HAS_TTS || !pickVoice(ln.l))) items.push({ ...ln, clip: alt, first: true });
+    else if (alt && (ln.preferAlt || !HAS_TTS || !pickVoice(ln.l))) items.push({ ...ln, clip: alt, first: true });
     else if (alt) items.push({ ...ln, altClip: alt, first: true });
     else sentences(ln.text).forEach((t, i) => items.push({ ...ln, text: t, first: i === 0 }));
   });
@@ -789,17 +789,18 @@ function speak() {
   const k0 = currentKey, age = AGE();
   loadRec(k0, age).then(r => { if (currentKey === k0) { recNow = r; speakNow(); } });
 }
+const WOTD = { en: "The word of the day:", fr: "Le mot du jour :", es: "La palabra del día:", de: "Das Wort des Tages:", it: "La parola del giorno:" };   // must match voice/record.py
 function speakNow() {
   try {
     const info = BY[currentKey], a = info.ages[AGE()], l2 = L2(), u = ui(), box = $("greet");
-    const g = greetLines(currentKey), g0 = greetLines(currentKey, { noName: true });
+    // the date is said by the mascot when the door opens, so Read aloud goes straight to the day
     const talk = () => { speaking = true; box.classList.add("talking"); }, quiet = () => { speaking = false; box.classList.remove("talking"); };
     playLines([
-      { text: g[0], alt: g0[0], l: l2, pitch: 1.08, onstart: talk }, { text: g[1], alt: g0[1], l: "en", pitch: 1.08 },
-      { text: info.t[IDX[u]], l: u, onstart: quiet },
+      { text: info.t[IDX[u]], l: u },
       { text: a.us[0], l: "en" }, { text: a.us[IDX[l2]], l: l2 },   // the American fact, in English then the second language
       { text: a[l2][0], l: l2 }, { text: a[l2][1], l: "en" },       // the second country's fact, in its language then English
-      { text: a.w[0] + ".", l: "en" }, { text: a.w[IDX[l2]], l: l2 }
+      { text: WOTD.en, l: "en" }, { text: a.w[0] + ".", l: "en" },     // "The word of the day", then the word, in both languages
+      { text: WOTD[l2], l: l2 }, { text: a.w[IDX[l2]], l: l2 }
     ], quiet);
   } catch (e) {}
 }
@@ -911,7 +912,8 @@ function sayGreeting(fromClick) {
   try {
     const g = greetLines(k0), g0 = greetLines(k0, { noName: true }), l2 = L2(), box = $("greet");
     const quiet = () => { speaking = false; box.classList.remove("talking"); };
-    playLines([{ text: g[0], alt: g0[0], l: l2, pitch: 1.08, onstart: () => { speaking = true; box.classList.add("talking"); } }, { text: g[1], alt: g0[1], l: "en", pitch: 1.08 }], quiet);
+    // studio voice for the hello (it leaves out the name, which stays on screen); the device voice only where there is no recording
+    playLines([{ text: g[0], alt: g0[0], preferAlt: true, l: l2, pitch: 1.08, onstart: () => { speaking = true; box.classList.add("talking"); } }, { text: g[1], alt: g0[1], preferAlt: true, l: "en", pitch: 1.08 }], quiet);
   } catch (e) {} });
 }
 $("sayBtn").addEventListener("click", () => sayGreeting(true));
