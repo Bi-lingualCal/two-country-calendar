@@ -575,7 +575,7 @@ function render() {
   $("previewNote").hidden = !preview; $("previewNote").textContent = t.preview;
   $("foot").textContent = t.foot(NAME());
   $("gearBtn").textContent = t.gear;
-  $("usLabel").textContent = t.us; $("closeBtn").textContent = t.close; $("readBtn").textContent = t.read; $("wordHead").textContent = t.word;
+  $("usLabel").textContent = t.us; $("closeBtn").textContent = t.close; $("readBtn").textContent = t.read;
   $("readBtn").hidden = false;
   $("lang-2").textContent = LANG_NAME[L2()];
   ["en", "2"].forEach(l => $("lang-" + l).setAttribute("aria-pressed", String(l === lang)));
@@ -599,7 +599,11 @@ function openDoor(k, m, d, slot) {
   setTimeout(() => { slot.classList.remove("unwrapping", "glowing"); showCard(k, { x, y, fresh: true }); render(); }, reduce ? 0 : 1300);
 }
 
-/* Card */
+/* Card. Ages 5 to 7 get a phrase and ages 8 to 10 a sentence instead of a word (the entry's "wk"); without "wk" it's a word. */
+const WHEAD = {
+  phrase: { en: "Phrase of the day", fr: "L'expression du jour", es: "La expresión del día", de: "Der Ausdruck des Tages", it: "L'espressione del giorno" },
+  sentence: { en: "Sentence of the day", fr: "La phrase du jour", es: "La frase del día", de: "Der Satz des Tages", it: "La frase del giorno" }
+};
 let currentKey = null;
 function fillCard(k) {
   const info = BY[k], a = info.ages[AGE()] || info.ages[Object.keys(info.ages)[0]], u = ui(), t = UI[u], l2 = L2();
@@ -613,10 +617,10 @@ function fillCard(k) {
   $("twoLabel").textContent = UI[u][l2] || UI.en[l2];
   $("cardTwo").textContent = a[l2][0]; $("cardTwo").lang = l2;
   $("cardTwoTr").textContent = a[l2][1];
-  const W = $("cardWord"); W.innerHTML = "";
+  const W = $("cardWord"); W.innerHTML = ""; $("wordHead").textContent = (WHEAD[a.wk] || {})[u] || t.word;
   const b1 = document.createElement("b"), b2 = document.createElement("b");
   b1.textContent = a.w[0]; b1.lang = "en"; b2.textContent = a.w[IDX[l2]]; b2.lang = l2;
-  W.append(b1, " = ", b2);
+  W.append(b1, a.wk ? document.createElement("br") : " = ", b2);
 }
 function showCard(k, from) {
   if (!BY[k]) return;
@@ -789,18 +793,23 @@ function speak() {
   const k0 = currentKey, age = AGE();
   loadRec(k0, age).then(r => { if (currentKey === k0) { recNow = r; speakNow(); } });
 }
-const WOTD = { en: "The word of the day:", fr: "Le mot du jour :", es: "La palabra del día:", de: "Das Wort des Tages:", it: "La parola del giorno:" };   // must match voice/record.py
+const WOTD = {   // must match KIND in voice/record.py
+  word: { en: "The word of the day:", fr: "Le mot du jour :", es: "La palabra del día:", de: "Das Wort des Tages:", it: "La parola del giorno:" },
+  phrase: { en: "The phrase of the day:", fr: "L'expression du jour :", es: "La expresión del día:", de: "Der Ausdruck des Tages:", it: "L'espressione del giorno:" },
+  sentence: { en: "The sentence of the day:", fr: "La phrase du jour :", es: "La frase del día:", de: "Der Satz des Tages:", it: "La frase del giorno:" }
+};
+const dot = s => /[.!?]$/.test(s) ? s : s + ".";
 function speakNow() {
   try {
-    const info = BY[currentKey], a = info.ages[AGE()], l2 = L2(), u = ui(), box = $("greet");
+    const info = BY[currentKey], a = info.ages[AGE()], l2 = L2(), u = ui(), box = $("greet"), intro = WOTD[a.wk || "word"];
     // the date is said by the mascot when the door opens, so Read aloud goes straight to the day
     const talk = () => { speaking = true; box.classList.add("talking"); }, quiet = () => { speaking = false; box.classList.remove("talking"); };
     playLines([
       { text: info.t[IDX[u]], l: u },
       { text: a.us[0], l: "en" }, { text: a.us[IDX[l2]], l: l2 },   // the American fact, in English then the second language
       { text: a[l2][0], l: l2 }, { text: a[l2][1], l: "en" },       // the second country's fact, in its language then English
-      { text: WOTD.en, l: "en" }, { text: a.w[0] + ".", l: "en" },     // "The word of the day", then the word, in both languages
-      { text: WOTD[l2], l: l2 }, { text: a.w[IDX[l2]], l: l2 }
+      { text: intro.en, l: "en" }, { text: dot(a.w[0]), l: "en" },     // "The word (phrase, sentence) of the day", then the word, in both languages
+      { text: intro[l2], l: l2 }, { text: a.w[IDX[l2]], l: l2 }
     ], quiet);
   } catch (e) {}
 }
